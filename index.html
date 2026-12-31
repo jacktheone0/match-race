@@ -76,7 +76,10 @@ kbd{display:grid;place-items:center;width:30px;height:26px;border:1px solid var(
 .turns,.rival{display:none;color:var(--soft)}
 
 /* the coach: one line along the top, and the review after the race */
-#coach{position:fixed;inset:0 0 auto;height:40px;display:flex;align-items:center;gap:10px;padding:0 14px;background:rgba(6,34,44,.9);box-shadow:inset 0 -3px var(--tone,rgba(242,247,244,.2));font-size:16px;z-index:2}
+#coach{position:fixed;inset:0 0 auto;height:40px;display:flex;align-items:center;gap:10px;padding:0 14px;background:rgba(6,34,44,.9);box-shadow:inset 6px 0 var(--tone,rgba(242,247,244,.2));font-size:16px;z-index:2;--adv:-1}
+/* who stands better, all the way along the bottom of the coach line: Blue's share from the left */
+#coach::after{content:'';position:absolute;inset:auto 0 0;height:4px;background:linear-gradient(90deg,var(--blue) calc(var(--adv)*1%),var(--ink) 0,var(--ink) calc(var(--adv)*1% + 3px),var(--yellow) 0)}
+#coach:not([data-adv])::after,.reviewing #coach::after{display:none}
 .critter{flex:none;display:block;height:30px;width:36px}.critter svg{display:block;width:100%;height:100%}
 #says{margin:0;flex:1;line-height:1.18;font-weight:600}
 #coach[data-mood=good]{--tone:var(--good)}#coach[data-mood=bad]{--tone:var(--red)}#coach[data-mood=tip]{--tone:var(--orange)}#coach[data-mood=urgent]{--tone:var(--red);background:#a5281a}
@@ -90,11 +93,14 @@ kbd{display:grid;place-items:center;width:30px;height:26px;border:1px solid var(
 #review h2{margin:0;flex:1;font-size:22px;line-height:1.15}
 #review p{margin:0}#settled{line-height:1.35}#settled:empty{display:none}
 #leads svg{display:block;width:100%;height:84px;cursor:pointer}.ends{font-size:12.5px;color:var(--soft)}
-#leads path{vector-effect:non-scaling-stroke}#leads .zero{stroke:var(--edge)}#leads .run{fill:none;stroke:var(--pale);stroke-width:2}#leads .now{stroke:var(--orange);stroke-width:2}
-.touch #whose,#whose{max-width:none}#whose button{flex:1;white-space:nowrap;padding-left:6px;padding-right:6px}
+#adv{position:relative;display:flex;justify-content:space-between;height:26px;align-items:center;padding:0 9px;font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--yellow);overflow:hidden}
+#adv i{position:absolute;inset:0 auto 0 0;width:calc(var(--adv)*1%);background:var(--blue);box-shadow:3px 0 var(--ink);transition:width .25s}#adv span{position:relative;padding:1px 5px;margin:0 -5px;background:var(--yellow)}#adv span:first-of-type{color:#fff;background:var(--blue)}
+#leads path{vector-effect:non-scaling-stroke}#leads .zero{stroke:var(--edge)}#leads .fill{fill:rgba(242,247,244,.12)}#leads .gun{stroke:var(--soft);stroke-dasharray:3 3}#leads circle{stroke:var(--ink);stroke-width:1}#leads .best{fill:var(--good)}#leads .slip{fill:var(--yellow)}#leads .mistake{fill:var(--orange)}#leads .blunder{fill:var(--red)}#leads .run{fill:none;stroke:var(--pale);stroke-width:2}#leads .now{stroke:var(--orange);stroke-width:2}
+.touch #whose,#whose{max-width:none}#whose{flex-wrap:wrap;gap:4px 0}#whose button{flex:1;white-space:nowrap;padding-left:6px;padding-right:6px}
 #finds{display:grid;gap:6px}
 .find{display:grid;grid-template-columns:1fr auto;gap:3px 8px;width:100%;text-align:left;align-items:baseline;padding:8px 11px;border:0}
 .find time,.find .cost{font-variant-numeric:tabular-nums}.find time{grid-column:1/-1;font-size:13px;color:var(--soft)}.find .cost{color:#ffb3a6;white-space:nowrap}
+.mark{font-size:12px;font-weight:700;padding:1px 7px;white-space:nowrap;color:var(--ink);background:var(--soft)}.mark.best{background:var(--good)}.mark.slip{background:var(--yellow)}.mark.mistake{background:var(--orange)}.mark.blunder{background:var(--red);color:#fff}
 .find.on{background:rgba(242,247,244,.17)}
 .find .more{grid-column:1/-1;display:none;line-height:1.35}.find.on .more{display:block}
 .find.tale .more{display:block;margin-top:3px}.find .key{color:#ffc7a6}.find.tale time{grid-column:2;grid-row:1}
@@ -158,7 +164,7 @@ body:not(.touch) #ready:not(.paused) .nokeys{display:inline}
 .hand>div{display:grid;place-content:center;justify-items:center;gap:3px;background:rgba(6,34,44,.66);border:1px solid var(--edge);font-size:14px;line-height:1.1;font-weight:600;touch-action:none}
 .hand svg{height:15px;fill:currentColor}.hand .big svg{height:24px}.hand .big{font-size:16px}
 .hand .on{background:var(--blue);color:var(--ink)}.hand .up{box-shadow:inset 0 -5px var(--blue)}
-.touch .keysonly,.touch .pads,.touch [data-play="2"],.touch #again,.touch #home,.touch #map,.touch .card.t1,.touch .card .keys,.touch .card .turns,.touch .card .dial,.touch .card .read .air{display:none!important}
+.touch .keysonly,.touch .pads,.touch [data-play="2"],.touch #again,.touch #home,.touch #map,.touch .card.crewed,.touch .card .keys,.touch .card .turns,.touch .card .dial,.touch .card .read .air{display:none!important}
 .touch .tip .nokeys{display:inline}
 .touch #clock{top:var(--t);min-width:96px;padding:5px 10px 6px}.touch #time,.touch #clock.last #time{font-size:29px}.touch #cap{font-size:12px}
 .touch #bar{inset:var(--t) var(--r) auto var(--l)}
@@ -167,11 +173,11 @@ body:not(.touch) #ready:not(.paused) .nokeys{display:inline}
 .touch #cards{inset:var(--t) auto auto var(--l);width:calc(100% - var(--l) - var(--r) - 164px);max-width:240px}
 .touch .card,.touch[data-players] .card{display:block;flex:1;padding:6px 8px 7px 13px}
 .touch .kt{font-size:26px}.touch .read{font-size:12.5px;line-height:1.25}.touch .meter{margin:3px 0 4px}.touch .lap{white-space:normal}
-.touch #guides{inset:calc(var(--t) + 100px) var(--r) auto var(--l)}.touch .guide{flex:1 1 0;width:auto;padding:6px 12px 7px 16px}.touch .guide.t1{display:none}.touch .guide h2{font-size:17px}
+.touch #guides{inset:calc(var(--t) + 100px) var(--r) auto var(--l)}.touch .guide{flex:1 1 0;width:auto;padding:6px 12px 7px 16px}.touch .guide.crewed{display:none}.touch .guide h2{font-size:17px}
 .touch #ready{flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100vw - 16px);gap:8px;padding:9px 14px}
 .touch #ready button,.touch #result button{min-height:44px;padding:7px 11px}
 .touch .panel{width:100%;clip-path:none;padding:calc(var(--t) + 12px) calc(var(--r) + 12px) calc(var(--b) + 12px) calc(var(--l) + 12px)}
-.touch .set button{min-height:42px;flex:1}.touch .group{max-width:300px}
+.touch .set{grid-template-columns:104px 1fr}.touch .set button{min-height:42px;flex:1}.touch .group{max-width:300px}
 .touch .by{display:none}
 .touch .rival:not(:empty){display:block;color:var(--yellow)}
 .touch #ready.paused:not([hidden])~#calls{display:none}
@@ -194,6 +200,37 @@ body:not(.touch) #ready:not(.paused) .nokeys{display:inline}
   .touch .panel{width:min(560px,100%)}
 }
 
+/* quick drills */
+#picker{display:none;gap:10px}
+.picking .panel>*{display:none!important}.picking .panel>#picker{display:grid!important}
+#picker p{margin:0;color:var(--soft)}
+.pick{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:11px 18px;border:0;text-align:left;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}
+.pick b{font-size:19px;line-height:1.2}.pick span:not(.stars),.pick i{grid-column:1/-1;font-size:14px;line-height:1.35;font-style:normal;color:var(--soft)}.pick i{color:var(--pale)}
+#picker .second{margin:0;justify-self:start}
+.stars{display:flex;gap:3px;align-items:center;padding-right:8px}.stars svg{width:20px;height:20px;fill:rgba(242,247,244,.2)}.stars .won{fill:var(--orange)}
+#drill{position:fixed;transform:translateX(-50%);width:300px;max-width:calc(100vw - 16px);padding:14px 18px 16px;display:grid;gap:8px;background:var(--glass);backdrop-filter:blur(7px) saturate(1.2);-webkit-backdrop-filter:blur(7px) saturate(1.2);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}
+#drill .stars svg{width:38px;height:38px}
+#drill h2{margin:0;font-size:24px;line-height:1.1}#drill p{margin:0;line-height:1.35}#drill .best{color:var(--soft);font-size:14px}
+#drill div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#drill [data-drill=again]{background:var(--orange);color:var(--ink);font-weight:650;border:0}
+.main.drills{padding:11px 20px;font-size:19px;background:var(--pale);margin-top:-4px}.main.drills:hover{background:#fff}
+.scored #touch{opacity:0;pointer-events:none}.scored #touch *{pointer-events:none}.scored .owes,.scored .clear,.scored.touch #pause{display:none!important}
+@media(orientation:landscape){.scored.touch #cards{visibility:hidden}}
+.drill #result,.drill #look2,.drill #gap{display:none!important}
+.touch #drill button{min-height:44px;padding:6px 8px}
+@media(max-height:760px){.pick{padding:7px 16px}#picker{gap:7px}}
+@media(orientation:landscape) and (max-height:500px){.touch #drill{padding:8px 14px;gap:5px;width:280px}.touch #drill .stars svg{width:24px;height:24px}.touch #drill h2{font-size:19px}.touch #drill p{font-size:13px;line-height:1.25}.touch #drill button{min-height:38px}}
+
+/* read the bot's mind: only there when a bot is */
+body:not(.bot) [data-k="mind"]{visibility:hidden}#menu [data-k="mind"]{visibility:visible}
+.keys .used,.hand .used{opacity:.4}
+.reads{flex-basis:100%;order:1;font-size:14px;line-height:1.3;color:var(--soft)}#ready .reads b{font-size:inherit;color:var(--pale)}body:not(.bot) .reads,#ready.paused .reads{display:none}
+.bot:not(.touch) #ready:not(.paused){flex-wrap:wrap;row-gap:5px;max-width:470px}
+.onthumbs,.touch .onkeys{display:none}.touch .onthumbs{display:inline}
+.touch.bot .hand:last-child{grid-template-columns:repeat(6,1fr)}.touch.bot .hand:last-child>div{grid-column:span 2}.touch.bot .hand:last-child>.big{grid-column:span 3}
+body:not(.bot) [data-mind]{display:none}
+.hand [data-mind]{background:rgba(94,86,20,.72)}.hand [data-mind].on{background:var(--mind,var(--yellow));color:var(--ink)}
+
 </style>
 </head>
 <body>
@@ -215,11 +252,12 @@ body:not(.touch) #ready:not(.paused) .nokeys{display:inline}
 <div id="cards" hidden></div>
 <div id="result" role="status" hidden><h2 id="won"></h2><div id="times"></div><button id="look">Race review</button><button id="again2">Sail again</button></div>
 
-<div id="ready" hidden><b>Ready?</b><span class="nokeys">Press any sailing key</span><button id="go">Start the clock</button><button id="again3">Restart</button><button id="look2">Race review</button><button id="home2">Menu</button></div>
+<div id="ready" hidden><b>Ready?</b><span class="nokeys">Press any sailing key</span><span class="reads">Hold <b class="onkeys">X</b><b class="onthumbs">Mind</b> to slow time and see the bot's next moves. 3 a race.</span><button id="go">Start the clock</button><button id="again3">Restart</button><button id="look2">Race review</button><button id="home2">Menu</button></div>
 
 <section id="review" aria-label="Race review" hidden>
   <header><span class="critter"></span><h2 id="verdict"></h2><button id="shut">Close</button></header>
   <p id="settled"></p>
+  <div id="adv" hidden><i></i><span></span><span></span></div>
   <div id="leads"></div>
   <div class="group" id="whose" role="group" aria-label="Whose mistakes"></div>
   <div id="finds"></div>
@@ -235,6 +273,7 @@ body:not(.touch) #ready:not(.paused) .nokeys{display:inline}
   </div>
   <div class="hand">
     <div role="button" data-k="hail">Hail</div>
+    <div role="button" data-mind><span>Mind 3</span></div>
     <div role="button" data-k="hardRight"><svg viewBox="0 0 44 24" aria-hidden="true"><path d="M4 2l16 10L4 22ZM24 2l16 10-16 10Z"/></svg>Hard</div>
     <div role="button" class="big" data-k="kite">Kite</div>
     <div role="button" class="big" data-k="right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l16 10L4 22Z"/></svg>Right</div>
@@ -251,6 +290,7 @@ body:not(.touch) #ready:not(.paused) .nokeys{display:inline}
     <div class="set">
       <span id="wl">Wind, knots</span><div class="group" role="group" aria-labelledby="wl"><button data-wind="6">6</button><button data-wind="10">10</button><button data-wind="14">14</button><button data-wind="18">18</button></div>
       <span id="pl">Game speed</span><div class="group" role="group" aria-labelledby="pl"><button data-pace="1.5">Slow</button><button data-pace="2.25">Normal</button><button data-pace="3">Fast</button></div>
+      <span id="sl">You sail</span><div class="group" role="group" aria-labelledby="sl"><button data-side="blue">Blue</button><button data-side="yellow">Yellow</button></div>
       <span id="ur">Umpire</span><div class="group" role="group" aria-labelledby="ur"><button data-umpire="match">Match</button><button data-umpire="fleet">Fleet</button><button data-umpire="off">Off</button></div>
     </div>
     <div class="pads"><div class="t0"><b>Blue</b><div data-pad="0"></div></div><div class="t1"><b>Yellow</b><div data-pad="1"></div></div></div>
@@ -1709,6 +1749,8 @@ const Bot = (() => {
   // After the first meeting she is on nobody's leash: want her tail more, look further ahead, and lean less on her simply coming after me.
   // Before it, the dial-up has its own weights.
   const MEET = { c: 8, hunt: .5, long: 8 }, FIGHT = { c: 14, hunt: .15, long: 11 }; let P = FIGHT;
+  const AWAY = +(globalThis.process?.env?.AWAY ?? 0);
+  const HOME = +(globalThis.process?.env?.HOME_G ?? .25);
   const BT = {
     r: 1,            // on the beat: worth of a length to the right of her, near the mark
     m: 12,           // time in hand kept for getting back to the line
@@ -2193,7 +2235,8 @@ const Bot = (() => {
   function dialFn(W, low = .5, gap = 1.2) {
     const tail = tailFn(W);
     return (s, t, o) => {
-      const b = s.b, q = o.b, dx = q.x - b.x, dy = q.y - b.y, d = Math.hypot(dx, dy), up = Math.abs(q.twa) < 60 * RAD && q.u < 2.2, c = closing(b, q);
+      const b = s.b, q = o.b, dx = q.x - b.x, dy = q.y - b.y, d = Math.hypot(dx, dy), fled = q.hdg > .6 && q.hdg < 1.5 && q.u > 1.25 && q.r > -.05 && d < 2.6 * L && dx < 0 && dy > -.8 * L,      // she is off again on port, across my bow: that is not stopping
+        up = Math.abs(q.twa) < 60 * RAD && q.u < 2.2 && !fled, c = closing(b, q);
       if (s.m.gone || !up && d < 4 * L && (c < (dx < 0 ? -1.2 : -.2) || dx > .3 * L)) { s.m.gone = true; return tail(s, t, o); }      // she did not stop: after her while there is speed on
       const [px, py] = shoots(q); let wide = b.x - px - gap * L, short = py - low * L - b.y;      // how far I am to the right of the place I want, and below it
       if (s.tacking) return { hdg: -(W.n.up + 3 * RAD) };      // went through the wind: no rights until she is close-hauled again
@@ -2204,7 +2247,7 @@ const Bot = (() => {
         // As long as she can still go by below me I hunt her: a collision course, aimed a little low, at full speed. Slowing down is what lets her under.
         const [vx, vy] = vel(q), V = Math.max(b.u, 2.4), A = vx * vx + vy * vy - V * V, B = dx * vx + dy * vy, C = dx * dx + dy * dy, D = B * B - A * C;
         const lead = clamp(Math.abs(A) < .05 ? -C / (2 * B || -1) : D < 0 ? 7 : (-B - Math.sqrt(D)) / A, 0, 7) || 0, shut = under < SH * L && q.hdg < HD && q.r < .25 || d < 1.6 * L && q.u < 1.2;
-        if (q.hdg > 1.1 && q.hdg < 1.9 && q.u > CU && Math.abs(q.r) < .3 && d > 1.2 * L && d < 4 * L && dy > -.6 * L) return { hdg: -clamp(Math.abs(Math.atan2(Math.min(-.01, dx + vx * lead + XC * L), dy + vy * lead)), W.n.up + RAD, 172 * RAD), hard: true };      // she reaches across above me: up at her bow, she has to keep clear
+        if (q.hdg > (fled ? .6 : 1.1) && q.hdg < 1.9 && q.u > (fled ? 1.25 : CU) && Math.abs(q.r) < .3 && d > 1.2 * L && d < 4 * L && dy > -.6 * L) return { hdg: -clamp(Math.abs(Math.atan2(Math.min(-.01, dx + vx * lead + XC * L), dy + vy * lead)), W.n.up + RAD, 172 * RAD), hard: true };      // she reaches across above me: up at her bow, she has to keep clear
         if (dx < 0 && d < 4 * L && q.hdg < 1.2 && q.r < -.1 && dy > -.3 * L) return { hdg: -(d > 1.7 * L ? .95 : W.n.up), hard: true };      // she is on her way up: up with her at once, height is what I need now
         if (!shut && d < 4.5 * L && dx < 0) return { hdg: cover(s, t, q, W), hard: true };      // near enough that she can choose: keep every way across shut
         if (!shut) { const at = under < 0 * L && q.r < .25, X = Math.min(-.01, dx + vx * lead + (at ? 2 : XO) * L), Y = dy + vy * (at ? Math.min(lead, 1) : lead) - LOW * L * clamp(d / L - 1, 0, 3);      // she comes at me: stay level with her and to her right. She aims below me: down after her
@@ -2317,7 +2360,9 @@ const Bot = (() => {
       v -= 3 * beside + 5 * clamp(1.3 - b.u, 0, 1) * clamp(2.4 - Math.hypot(X, Y) / L, 0, 1);      // beside her without rights she only has to turn at me; stopped there I cannot even get away
     }
     if (fond && both(a, z)) v = Math.max(v, 2 - Math.abs(Math.abs(b.x - q.x) / L - 1.35) * 1.5 - Math.abs((b.y - q.y) / L + .3));
-    v += clamp(b.u, 0, 2.2) * BT.u - BT.d * Math.hypot(b.x - 2.5 * L, b.y + 4.5 * L) / L;
+    // She is on my tail: every metre I sail away from the line is a metre she has driven me. Slow, stopped or turning costs nothing then (Perry: stop, never run).
+    const far = Math.hypot(b.x, b.y + 3 * L), [ux, uy] = vel(b), outward = far > 3 * L ? Math.max(0, (ux * b.x + uy * (b.y + 3 * L)) / far) : 0, driven = clamp(-ch / .5, 0, 1) * AWAY;
+    v += clamp(b.u, 0, 2.2) * BT.u * (1 - Math.min(1, driven)) - BT.d * Math.hypot(b.x - 2.5 * L, b.y + 4.5 * L) / L - driven * outward * clamp((far / L - 3) / 3, 0, 1);
     return v - bounds(b, W, q);
   }
   // the dial-up as it should look: both stopped, she on my left and my bow not in front of hers
@@ -2398,7 +2443,7 @@ const Bot = (() => {
       if (Math.hypot(me.b.x - op.b.x, me.b.y - op.b.y) > 5 * L) return;
       if (!me.started && this.race.clock > 1 && !(this.jam > 1) && this.play !== 'Entry') {
         const fn = (s, t, z) => plan.fn(s, t + this.t - plan.t0, z), w = Math.floor(this.k / 12) % 2 ? chase(false) : keepOn(op), g = finish(squeeze(me, op, fn, w, 3.4, W));
-        if (g < .6) { if (!this.shedding) { this.gen = this.shed(); this.shedding = true; this.n = 0; this.next = 0; } return true; }
+        if (g < (plan.name === 'Break back' ? HOME : .6)) { if (!this.shedding) { this.gen = this.shed(); this.shedding = true; this.n = 0; this.next = 0; } return true; }
         if (plan.shed && this.t - plan.t0 < 6 && (keeps(me, op) && closing(me.b, op.b) > -.3 || this.t - plan.t0 < 1)) { this.next = this.t + .3; return true; }      // it is working: hold it
         if (plan.shed) this.next = 0;
       }
@@ -2546,7 +2591,7 @@ const Bot = (() => {
         if (near) {
           const meet = up && s.tack !== z.tack, K = yield* rolling(s, z, meet ? later(c.fn, W) : c.fn, keepOn(z), meet ? 9 : 5, W, o); if (meet) v = v * .7 + (val(K.a, K.z) + T - 9) * .3; v -= K.risk * .8;      // on opposite tacks: what if she just holds on?
           let w = 0; for (const e of [-1, 1]) w = Math.max(w, (yield* rolling(s, z, c.fn, swing(z, e), 4, W, o)).risk);
-          v -= w * .4; if (v < top - 6) return v;
+          v -= w * (!up && lead < 0 && d < 2.6 ? 1 : .4); if (v < top - 6) return v;      // close behind her on a run she can luff me or gybe at me: her sudden turns count in full
         }
         if (d < 12) { const B = yield* rolling(s, z, later(c.fn, W), dodge(W, .4), T, W, o); v = v * .6 + (val(B.a, B.z) + B.mean - B.risk * .5) * .4 - A.risk * .4; }
         return v;
@@ -2605,7 +2650,8 @@ const Bot = (() => {
           for (const sec of [1.2, 2.5]) add('Slow', thenTail(W, sec, straight(true)));
         }
         // she is on my tail: besides the tricks that end on hers, turn round either way, or stop first, and sail straight back to the middle
-        if (dance && d < 4 && chasing(op, me) > .3 && Math.hypot(b.x, b.y + 3 * L) > 6.5 * L) {
+        if (AWAY && dance && d < 4 && chasing(op, me) > .3) { for (const sec of [5, 9]) add('Slow', thenTail(W, sec, straight(true))); for (const sec of [5, 8]) add('Houdini', thenTail(W, sec, stopping)); }      // she is on my tail: make her sail past, do not take her for a ride
+        if (dance && d < 4 && chasing(op, me) > .3 && Math.hypot(b.x, b.y + 3 * L) > (AWAY ? 4.5 : 6.5) * L) {
           const back = s => ({ hdg: goTo(s, 0, -3.5 * L, W) });
           for (const w of [1, -1]) for (const sec of [2.2, 4.4]) add('Break back', clearly((s, t) => t < sec ? { hdg: wrap(s.b.hdg + w * 90 * RAD), hard: true } : back(s)));
           for (const sec of [1.5, 3]) add('Break back', clearly((s, t) => t < sec ? stopping() : back(s))); add('Break back', clearly(s => back(s)));
@@ -2615,7 +2661,7 @@ const Bot = (() => {
         if (!only && !must && d < 4 && !mine) for (const sec of [1.5, 3]) add('Houdini', thenTail(W, sec, stopping));
       }
       const o = { need: dance ? 1.2 : 2.4, room: this.room, free: this.free, above: above && b.y > -L, bold: dial && !this.met, soon: dance ? BOLD ? 2.5 : 4 : 0 };       // she has to keep clear: do not blink first
-      const fond = patience > 0 && !this.passed, value = (a, z) => hold(a, z, W, fond) - (fond && both(a, z) ? 0 : 3.5 * clamp((1.3 - a.b.u) / 1.3, 0, 1)); o.each = dance ? value : null;       // judged all the way, not at the end: a plan that only gets good later never gets there
+      const fond = patience > 0 && !this.passed, value = (a, z) => hold(a, z, W, fond) - (fond && both(a, z) ? 0 : 3.5 * clamp((1.3 - a.b.u) / 1.3, 0, 1) * (AWAY ? clamp(1 - chasing(z, a) / .4, 0, 1) : 1)); o.each = dance ? value : null;       // judged all the way, not at the end: a plan that only gets good later never gets there
       const val = r => {
         if (lost) { let d = 0, p = [r.a.b.x, r.a.b.y]; for (const q of way.slice(r.a.m.at || 0)) { d += Math.hypot(q[0] - p[0], q[1] - p[1]); p = q; } return -d / 2.5; }
         if (r.a.wrong) return -40;
@@ -2657,7 +2703,9 @@ const Bot = (() => {
         // stopped against her: get apart, whatever the clock says
         if (op && b.u < .5 && Math.hypot(b.x - op.b.x, b.y - op.b.y) < 1.4 * L) for (const h of [0, 55, 100, -75, -120]) { const run = startFn(own, T0, W); add('Break clear', (s, t) => t < 4.5 ? { hdg: h * RAD, luff: !h, hard: !!h } : run(s, t)); }
         if (T0 > 12 && T0 > 1.35 * toLine(b, W) + 3) for (const h of [90, 135, 180, -90]) add('Kill time', (s, t) => { if (t < 3) return { hdg: h * RAD }; return startFn(clamp(b.x - 2 * L, -2 * L, 3 * L), T0, W)(s, t); }, { bonus: -BT.k });
-      } else for (const x of [-2.6, -1, 0, 1, 2.9]) add('Late start', s => s.b.y > 0 && Math.abs(s.b.x) > 4 * L ? { hdg: Math.PI } : { hdg: goTo(s, clamp(x * L, -3 * L, 3 * L), 3 * L, W) });
+      } else for (const x of [-2.6, -1, 0, 1, 2.9]) add('Late start', s => { const B = s.b, E = W.line.x2; if (B.y > 0 && Math.abs(B.x) > E) return { hdg: Math.PI };
+        if (Math.abs(B.x) > E - 1.2 * L && B.y < .2 * L) return { hdg: goTo(s, Math.sign(B.x) * (E - 2 * L), Math.min(B.y, -.9 * L), W) };      // out past an end: along below the line until she is inside it, not up across its extension
+        return { hdg: goTo(s, clamp(x * L, -3 * L, 3 * L), 3 * L, W) }; });
       const end = Math.max(6, T0 + 5), o = { gun: T0 > 0 ? T0 : undefined, need: 1.6, room: this.room, free: this.free };
       const his = op && (op.gone ? keepOn(op) : T0 > 0 ? yielding(startFn(ox, T0, W)) : courseFn(W)), hook = op && T0 > 7 && Math.hypot(b.x - op.b.x, b.y - op.b.y) < 5 * L && b.y < -2 * L && hookFn(T0, W);
       const val = r => {
@@ -2706,6 +2754,346 @@ const Bot = (() => {
   const later = (f, W, sec = 4) => (s, t, o) => t < sec ? f(s, t, o) : clearOf(f(s, t, o), s, o, W);
   Object.assign(Bot, { turnAt, waitFor, offBy, later, clearOf, dodge, goTo, tailFn, gripFn, keeps, spinFn, course, togo, sail, clone, advance, look, numbers, rudderFor, roll, startFn, reachIn, STEP, L });
   return Bot;
+})();
+
+// ===== tactics.js =====
+// The tactics engine: who stands better, and which move was right. It scores a position the way a match racing coach does
+// (Dave Perry's playbook), not by who is nearer the mark. The coach line, the race review and the bot can all ask it. No drawing.
+//
+// Tactics.score(a, z, C)   seconds of advantage of a over z in this position. Swapping the boats only changes the sign.
+// Tactics.parts(a, z, C)   the same, item by item: { control: 3.1, side: -.4, ... }
+// Tactics.chance(a, z, C)  the same as a's chance of winning, 0..1
+//   a, z = boats as Bot.sail makes them: { b, leg, turn, tack, started, owed }.  C = { W: Bot.look(...), T: sailing seconds to the gun }
+//   Nothing is looked ahead, nothing is changed, and nearby positions get nearby scores.
+// new Judge(tape)          sails the choices each boat had ahead against the other's answers, and says which was best.
+const Tactics = (() => {
+  const L = FEEL.length, BOW = 3.7;
+  const fade = (x, full, none) => 1 - smooth((x - full) / (none - full));      // 1 up to full, 0 from none on (either way round)
+  const soft = (x, s = 1) => x / s > 30 ? x : s * Math.log1p(Math.exp(x / s));      // max(0, x) without the corner
+  const pair = (a, z) => { const A = a.b, Z = z.b, dx = Z.x - A.x, dy = Z.y - A.y; return { dx, dy, d: Math.hypot(dx, dy) / L }; };
+  // where z lies seen from a, in lengths: ahead of her, and to her right
+  const seen = (A, Z) => { const s = Math.sin(A.hdg), c = Math.cos(A.hdg), dx = (Z.x - A.x) / L, dy = (Z.y - A.y) / L; return [dx * s + dy * c, dx * c - dy * s]; };
+  const starboard = b => Math.sin(clamp(b.twa * 2.2, -Math.PI / 2, Math.PI / 2)) * (Math.abs(b.twa) > 2.8 ? smooth((Math.PI - Math.abs(b.twa)) / .34) : 1);      // 1 on starboard, -1 on port, 0 head to wind
+  // what each item weighs, in seconds of sailing; checked against who won many simulated races (test/tactics.mjs)
+  const WT = { control: 6, dial: 2.5, rights: 1.2, moving: 2.5, time: 1, hook: 3, right: .35, penalty: 12, ahead: 1, side: 1, air: 3.2, pin: 3.4, cross: 2.2, mark: 4 };
+
+  // ---- before the start ----
+  // a on z's tail: near, astern of her, both pointing the same way along the line between them
+  function tail(a, z, { dx, dy, d }) {
+    const A = a.b, Z = z.b, D = d * L || 1, c = ((Math.sin(A.hdg) + Math.sin(Z.hdg)) * dx + (Math.cos(A.hdg) + Math.cos(Z.hdg)) * dy) / (2 * D);
+    return clamp(c, -1, 1) * Math.abs(clamp(c, -1, 1)) ** .5 * fade(d, 2, 6.5);
+  }
+  // Seconds she needs from here to cross the line at full speed: down first if she is too near it, back from past an end, the turn, the speed.
+  function toLine(b, W) {
+    const n = W.n, t = Math.tan(n.up), low = -b.y / L, D = soft(low - 2.2, .4) + 2.2, lane = b.x / L - t * Math.max(0, low), out = soft(-3 - lane, .4), past = soft(-3 - b.x / L - t * Math.max(0, low), .4), wide = soft(lane - 3.4, .4), high = soft(2.2 - low, .4);      // out: her starboard lane misses the pin, so she needs a tack; past, wide: outside the laylines of the line altogether
+    const turn = Math.abs(wrap(b.hdg + n.up)), port = Math.abs(wrap(b.hdg - n.up)), k = fade(out, .3, 2), way = lerp(port, turn, k);
+    return ((D / Math.cos(n.up) + past + wide) * L + high * L * 1.6) / n.vu + way * 1.6 + clamp(1 - b.u / n.vu, 0, 1.2) * 4.5 + (1 - k) * n.tack;
+  }
+  // the dial-up: both stopped head to wind side by side. The boat on the right wins it with her bow at the other's mast, not further forward.
+  function dialled(a, z, { dx, d }) {
+    const A = a.b, Z = z.b, both = fade(Math.abs(A.twa), .7, 1.1) * fade(Math.abs(Z.twa), .7, 1.1) * fade(A.u, 1.1, 1.9) * fade(Z.u, 1.1, 1.9) * fade(d, 1.8, 3); if (!both) return 0;
+    const right = clamp(-dx / L / .6, -1, 1), [r, l] = right > 0 ? [A, Z] : [Z, A], tip = { x: r.x + BOW * Math.sin(r.hdg), y: r.y + BOW * Math.cos(r.hdg) }, bow = seen(l, tip)[0];
+    return both * right * (1 - 1.7 * smooth((bow - .3) / .9) - .7 * smooth((-.7 - bow) / 1.2));
+  }
+  // a tucked in close to leeward of z, both on starboard, near the end of the pre-start: z has to keep clear and cannot bear away
+  function hooked(a, z) {
+    const A = a.b, Z = z.b, [f, r] = seen(Z, A), lee = -r;
+    return Math.max(0, starboard(A)) * Math.max(0, starboard(Z)) * fade(Math.abs(A.twa), 1.2, 1.7) * fade(Math.abs(Z.twa), 1.2, 1.7) * smooth((lee - .1) / .3) * fade(lee, 1.1, 2) * fade(Math.abs(f), .7, 1.6);
+  }
+
+  // ---- on the course ----
+  const split = (dx, dy, a, v) => { const s = dy / (Math.cos(a) * v), d = dx / (Math.sin(a) * v); return [(s - d) / 2, (s + d) / 2]; };      // seconds to sail on starboard and on port
+  const aim = (leg, n) => leg.up ? [leg.x - 2.8 * Math.cos(n.up), leg.y - 2.8 * -Math.sin(n.up)] : [leg.x + 1, leg.y + 2];
+  // Is a stuck on her tack or gybe because z sits where the turn would take her? Costs more the less of the leg is left before the layline.
+  function pinned(a, z, W) {
+    const leg = W.legs[a.leg]; if (!leg || leg.finish) return 0; const A = a.b, Z = z.b, n = W.n, [qx, qy] = aim(leg, n), up = leg.up;
+    const [tS, tP] = split(qx - A.x, up ? qy - A.y : A.y - qy, up ? n.up : Math.PI - n.run, up ? n.vu : n.vr), s = starboard(A), way = A.lastSide > 0 ? 1 : -1, left = way > 0 ? tS : tP, more = way > 0 ? tP : tS;
+    const [f, r] = seen(A, Z), hip = r * way * (up ? 1 : -1);      // lengths off on the side she has to turn to
+    const there = smooth(hip / .5) * fade(hip, 2.2, 4) * smooth((f + 3.2) / 1.2) * fade(f, .6, 1.6) * Math.max(0, s * starboard(Z));
+    return there * clamp(more / 4, 0, 1) * fade(left, 3, 26) * Math.abs(s);
+  }
+  // Two boats on a beat on opposite tacks about to meet: what a on port must give z. Clear ahead costs nothing, a dead heat costs a duck.
+  function mustDuck(a, z, W) {
+    const A = a.b, Z = z.b, p = Math.max(0, -starboard(A)) * Math.max(0, starboard(Z)); if (!p) return 0; const dx = (Z.x - A.x) / L, t = dx / (2 * Math.sin(W.n.up)); if (dx < -.6 || dx > 9) return 0;      // lengths each has to sail
+    const ahead = (A.y - Z.y) / L; return p * smooth((dx + .6) / .8) * fade(t, 1.5, 6) * fade(ahead, .4, 1.4) * smooth((ahead + 2.6) / 1.2) * fade(Math.abs(A.twa), 1.1, 1.5) * fade(Math.abs(Z.twa), 1.1, 1.5);
+  }
+  // The leeward mark is left to starboard: she who comes in on starboard gybe, from the right side, has the inside and the rights. 0..1 = how much of that a lacks
+  function wrongSide(a, z, W, d) {
+    const leg = W.legs[a.leg]; if (!leg || leg.up || leg.finish) return 0; const A = a.b, n = W.n, [qx, qy] = aim(leg, n), tP = split(qx - A.x, A.y - qy, Math.PI - n.run, n.vr)[1];
+    return clamp(tP / 3, 0, 1) * fade(d, 4, 7) * fade((A.y - leg.y) / L, 3, 14) * fade((A.y - z.b.y) / L, 0, 2.5);
+  }
+
+  function parts(a, z, C) {
+    const { W, T } = C, P = pair(a, z), { d } = P, A = a.b, Z = z.b, n = W.n, out = {}, both = (k, f, w = 1) => { const v = WT[k] * w * (f(a, z) - f(z, a)); if (v) out[k] = (out[k] || 0) + v; }, odd = (k, v, w = 1) => { v *= WT[k] * w; if (v) out[k] = (out[k] || 0) + v; };
+    both('penalty', s => -(s.owed || 0));
+    const fight = a.started || z.started ? 0 : smooth((T - 12) / 30), sprint = T > 0 ? fade(T, 25, 60) : 0;      // the pre-start fight fades out as the gun comes
+    if (T > 0) {
+      odd('control', tail(a, z, P), fight); odd('dial', dialled(a, z, P), fight);
+      both('rights', s => starboard(s.b), .5 * fade(d, 2, 5));
+      both('moving', s => -smooth((.55 * n.vu - s.b.u) / (.5 * n.vu)), fade(d, 2.5, 6) * (1 - .7 * Math.abs(out.dial || 0) / WT.dial));
+      both('time', s => -Math.min(25, soft(toLine(s.b, W) + 1 - T, 1.2)));
+      if (sprint) both('hook', (s, o) => hooked(s, o), sprint * fade(d, 1.8, 2.6));
+      odd('right', clamp((A.x - Z.x) / L, -4, 4) * fade(d, 6, 14));
+      const over = s => -smooth((s.b.y + 2.5 + BOW * Math.max(0, Math.cos(s.b.hdg))) / 3) * fade(Math.abs(s.b.x) / L, 5, 7); both('time', over, 5 * fade(T, 2, 9));      // over early
+    }
+    const on = T > 0 ? fade(T, 0, 10) : 1; if (!on) return out;
+    // the race: the lead, and everything that decides whether it can be kept
+    const lead = Bot.togo(z, W) - Bot.togo(a, W); odd('ahead', lead, on);
+    odd('air', Z.shadow - A.shadow, on * (W.legs[a.leg] && !W.legs[a.leg].up ? .3 : 1));
+    if (a.leg !== z.leg) return out;
+    const leg = W.legs[a.leg]; if (!leg) return out;
+    const tight = fade(Math.abs(lead), 4, 14) * on;
+    if (leg.up && (a.turn || 0) < 1.7 && (z.turn || 0) < 1.7) {
+      const far = (leg.y - Math.max(A.y, Z.y)) / L; odd('side', 3 * Math.tanh((A.x - Z.x) / L / 3) * clamp(1.3 - far / 16, .3, 1), tight);
+      both('cross', (s, o) => -mustDuck(s, o, W), tight); both('pin', (s, o) => -pinned(s, o, W), tight);
+    } else if (!leg.up) { both('pin', (s, o) => -pinned(s, o, W), tight); both('mark', (s, o) => -wrongSide(s, o, W, d), tight); }
+    return out;
+  }
+  const total = p => { let v = 0; for (const k in p) v += p[k]; return v; };
+  const score = (a, z, C) => total(parts(a, z, C));
+  // A lead counts for less the longer there is to lose it.
+  // Before the start the weights come from the playbook; after it from who went on to win 240 simulated races (test/tactics-fit.mjs).
+  const sharp = (a, z, C) => C.T > 0 ? FIT.pre : FIT.k + FIT.late * Math.exp(-Math.min(Bot.togo(a, C.W), Bot.togo(z, C.W)) / 70);
+  const FIT = { pre: .13, k: .2, late: .45 };
+  // one boat at one picture of a tape, as the bot's look-ahead wants her
+  function stand(t, i, f, W) {
+    const b = t.at(i, f); Object.assign(b, { rudder: 0, roll: 0, way: b.u, irons: false, astern: b.u < -.4, refill: 2 });
+    const s = Bot.sail(b, { leg: Math.min(b.leg, 3), startedAt: b.gun ? 0 : null, turns: [0, 0, 0].map((_, k) => k === b.leg ? b.turn : 0) }, W.legs); s.owed = b.owed; s.gone = b.step === 'done'; return s;
+  }
+  const chance = (a, z, C) => 1 / (1 + Math.exp(-score(a, z, C) * sharp(a, z, C)));
+  // ---- reading a whole race ----
+  // What a boat did, as a list of moves: [{ f, kind }]. f = the picture where she chose. kind = tack, gybe, luff, bear, circle, slow.
+  function moves(t, i, a, b) {
+    const out = [], twa = f => Math.abs(t.at(i, f).twa), close = m => {
+      const s = t.get(i, m.f1, 'lastSide') !== m.side, deg = Math.abs(m.net) / RAD, kind = deg > 250 ? 'circle' : s ? (Math.min(twa(m.f1), m.twa) < Math.PI / 2 ? 'tack' : 'gybe') : deg >= 40 ? (twa(m.f1) < m.twa ? 'luff' : 'bear') : null;
+      if (kind) out.push({ boat: i, f: Math.max(a, m.f0 - 3), end: m.f1, kind, turn: m.net }); };
+    let run = null, quiet = 0, slow = 0;
+    for (let f = Math.max(1, a); f < b; f++) {
+      const r = t.get(i, f, 'r');
+      if (Math.abs(r) > 10 * RAD) { run ||= { f0: f, net: 0, side: t.get(i, f - 1, 'lastSide'), twa: twa(f - 1) }; run.net += r * TAPE_DT; run.f1 = f; quiet = 0; }
+      else if (run && ++quiet > 6) { close(run); run = null; }
+      const eased = t.get(i, f, 'sheet') < .5; if (eased && !slow && !run && t.get(i, f, 'u') > 1.3) slow = f; if (!eased) { if (slow && f - slow > 12 && !out.some(m => Math.abs(m.f - slow) < 25)) out.push({ boat: i, f: Math.max(a, slow - 2), end: f, kind: 'slow', turn: 0 }); slow = 0; }
+    }
+    if (run) close(run); return out.sort((p, q) => p.f - q.f);
+  }
+  // The advantage all the way through, for the first boat: [{ f, v: seconds, p: chance, parts }], one every `step` pictures from the entry on.
+  function trace(t, W = t.course(), step = 5) {
+    const out = []; if (t.rows.length < 2) return out;
+    for (let f = 0; f < t.n; f += step) { if (t.clock[f] > 180) continue; const a = stand(t, 0, f, W), z = stand(t, 1, f, W); if (a.gone || z.gone) break; const C = { W, T: t.clock[f] * t.rate }, parts_ = parts(a, z, C), v = total(parts_); out.push({ f, v, parts: parts_, k: sharp(a, z, C) }); }
+    out.forEach((q, j) => { let s = 0, n = 0; for (let k = Math.max(0, j - 2); k <= Math.min(out.length - 1, j + 2); k++) { s += out[k].v; n++; } q.p = 1 / (1 + Math.exp(-s / n * q.k)); }); return out;
+  }
+  // Every decision of the race, judged: { trace, moments: [{ boat, f, kind, mark, gave, best, why, spread, swing, now }] }.
+  function study(t, o = {}) {
+    const W = t.course(), J = new Judge(t), tr = trace(t, W), S = 1 / TAPE_DT, most = o.most ?? 40; if (!tr.length) return { trace: tr, moments: [] };
+    const at = f => tr[clamp(Math.round((f - tr[0].f) / 5), 0, tr.length - 1)], mine = (i, p) => i ? 1 - p : p, list = [], a = tr[0].f, b = tr.at(-1).f - 20;
+    for (const i of [0, 1]) {
+      const M = moves(t, i, a, b).filter(m => { const q = t.at(i, m.f), leg = q.gun ? W.legs[Math.min(3, q.leg)] : null; return q.step !== 'enter' && !(leg && !leg.finish && Math.hypot(q.x - leg.x, q.y - leg.y) < 3.2 * FEEL.length); });
+      for (const m of M) { m.swing = mine(i, at(m.f + 8 * S).p) - mine(i, at(m.f).p); list.push(m); }
+      // nothing done while the position went: that is a choice too
+      for (let f = a; f < b - 6 * S; f += 10) { const drop = mine(i, at(f).p) - mine(i, at(f + 6 * S).p); if (drop > .14 && !M.some(m => m.f > f - 2 * S && m.f < f + 5 * S) && t.clock[f] < 176) { list.push({ boat: i, f, end: f + 20, kind: 'held', turn: 0, swing: -drop }); f += 8 * S; } }
+    }
+    list.sort((p, q) => Math.abs(q.swing) - Math.abs(p.swing)); const moments = [];
+    for (const m of list.slice(0, most)) { const j = J.at(m.boat, m.f); if (j) moments.push({ ...m, ...j, T: t.clock[m.f] * t.rate, d: t.dist(m.f) }); }
+    return { trace: tr, moments: moments.sort((p, q) => p.f - q.f) };
+  }
+  return { score, parts, chance, sharp, total, stand, moves, trace, study, WT, FIT, toLine, pair, seen, tail, hooked, pinned, mustDuck, starboard, dialled, fade };
+})();
+
+// ---- the judge: was that the right move? ----
+// From the moment a boat chose, it sails what she did and what else she could have done a few seconds ahead with the real physics,
+// against what the other boat really did and against her best answers, and scores where each choice leaves her.
+// Like the marks in a chess review: best, good, inaccuracy, mistake, blunder.
+const JUDGE = { pre: 10, race: 14, slip: 1.5, mistake: 3, blunder: 6, good: .6 };      // seconds looked ahead; seconds of advantage given away for each mark
+class Judge {
+  constructor(tape) { this.t = tape; this.W = tape.course(); this.S = 1 / TAPE_DT; }
+  // what a boat really did from picture f0 on, as steering; past the end of the tape she holds her course
+  played(i, f0) {
+    const t = this.t, S = this.S;
+    return (s, q) => { const f = Math.min(t.n - 1, f0 + Math.round(q * S)), b = t.at(i, f), fast = Math.abs(b.r) > .55; return { hdg: f >= t.n - 1 ? b.hdg : wrap(b.hdg + b.r * .15), luff: b.sheet < .5 && t.get(i, Math.max(0, f - 2), 'sheet') >= b.sheet, kite: b.kiteWanted, hard: fast }; };
+  }
+  // the choices open to boat a at this moment: [{ name, fn }]. Names finish the sentence "Better was to ..."
+  choices(a, z, T) {
+    const W = this.W, n = W.n, L = FEEL.length, out = [], add = (name, fn, o) => out.push({ name, fn, ...o }), b = a.b, q = z.b, d = Math.hypot(b.x - q.x, b.y - q.y) / L;
+    if (!a.started) {
+      const tail = Bot.gripFn(W), then = (sec, move) => (s, t, o) => t < sec ? move(s, t, o) : tail(s, t, o), hold = b.hdg, port = b.lastSide < 0, up = Math.abs(b.twa) < 1.2;
+      add('hold your course', () => ({ hdg: hold }));
+      if (d < 9) add(Tactics.tail(a, z, Tactics.pair(a, z)) > .35 ? 'stay on its tail, half a length back' : 'go for its tail', tail, { tail: true });
+      for (const w of [1, -1]) { const tack = w * Math.sign(b.twa || 1) < 0 === up || Math.abs(b.twa) < .5; for (const sec of [2.2, 4.2]) add(`${Math.abs(b.twa) < 1.57 === (w * (Math.sign(b.twa) || 1) > 0) ? 'bear away and gybe round' : 'luff and tack round'}${sec > 3 ? ' in a full circle' : ''}`, then(sec, s => ({ hdg: wrap(s.b.hdg + w * 90 * RAD), hard: true })), { turn: w }); }
+      add('stop head to wind, then turn away from it', then(3, () => ({ hdg: 0, luff: true })), { stop: true });
+      add('slow down and let it sail past', then(2.5, () => ({ hdg: hold, luff: true })), { slow: true });
+      add('bear away to dead downwind', then(3.5, () => ({ hdg: Math.PI })));
+      for (const w of [1, -1]) add(`reach away to the ${w > 0 ? 'right' : 'left'} for speed`, then(4, () => ({ hdg: w * 95 * RAD })));
+      if (d < 3.2 && Math.abs(q.twa) < 1 && q.u < 1.6) add('luff head to wind beside it and hold the dial-up', () => ({ hdg: -Math.sign(b.x - q.x || 1) * 28 * RAD * (b.x > q.x ? 1 : -1) * Math.sign(b.x - q.x || 1), luff: b.u > .4 }), { dial: true });
+      if (T < 70) { const x = clamp(b.x - Math.tan(n.up) * Math.max(0, -b.y), -2.6 * L, 2.9 * L); add('turn back for the line now', Bot.startFn(x, T, W), { home: true }); for (const k of [-1.3, 1.4]) { const X = clamp(q.x - Math.tan(n.up) * Math.max(0, -q.y) + k * L, -2.8 * L, 3 * L); add(k < 0 ? 'lead back to the line to leeward of it' : 'lead back to the line to windward of it, with a gap', Bot.startFn(X, T, W), { home: true }); } }
+      return out;
+    }
+    const leg = W.legs[a.leg], up = leg && leg.up, word = up ? 'tack' : 'gybe', near = d < 7, D = RAD;
+    add('sail the fastest course', Bot.later(Bot.dodge(W), W, 0), { own: true });
+    add(`${word} now`, Bot.turnAt(W, 0), { turn: true }); add(`sail on a few lengths, then ${word}`, Bot.turnAt(W, 4), { turn: 4 });
+    if (near && leg && !leg.finish) add(`hold on past the layline while it cannot ${word}`, Bot.waitFor(W), { pin: true });
+    if (near) { add(up ? 'bear away early and duck its stern' : 'head up across its stern', Bot.dodge(W), { duck: true });
+      if (up) { add('sail low and fast for a few lengths', Bot.offBy(W, 12 * D, 3)); add('pinch up to squeeze it', Bot.offBy(W, -6 * D, 4), { high: true }); add('slow down to let it pass, then tack behind it', (s, t, o) => t < 2.5 ? Bot.offBy(W, 0, 2.5, true)(s, t, o) : Bot.dodge(W, 2.5)(s, t, o)); }
+      else { add('heat up to get clear of its wind', Bot.offBy(W, -22 * D, 3)); add('soak low', Bot.offBy(W, 12 * D, 3)); } }
+    return out;
+  }
+  // Boat i at picture f: how good was what she did, and what was best? null when there is nothing to judge.
+  // A choice only counts as better if it is better whatever the other boat then does: against what she really did, and against her answers.
+  at(i, f) { const g = this.think(i, f); let r; do r = g.next(); while (!r.done); return r.value; }
+  *think(i, f) {      // the same in small pieces, for while the race is on
+    const t = this.t, W = this.W, f0 = clamp(Math.round(f), 0, t.n - 1), T = t.clock[f0] * t.rate; if (t.rows.length < 2) return null;
+    const a = Tactics.stand(t, i, f0, W), z = Tactics.stand(t, 1 - i, f0, W); if (a.gone || z.gone || t.clock[f0] > 179 || a.b.step === 'enter' || a.owed && a.started) return null;
+    const pre = !a.started, long = pre ? Math.min(JUDGE.pre, Math.max(5, T + 4)) : JUDGE.race, hers = [this.played(1 - i, f0), pre ? Bot.tailFn(W) : Bot.dodge(W), pre ? (s, q, o) => q < 2.5 ? { hdg: s.m.h ??= s.b.hdg } : Bot.tailFn(W)(s, q, o) : Bot.dodge(W, .4)];
+    const run = fn => hers.map(her => { let n = 0; const r = Bot.roll(a, z, fn, her, long, W, { need: 1.2, each: (p, q) => Tactics.score(p, q, { W, T: T - .4 * n++ }) }), end = Tactics.parts(r.a, r.z, { W, T: T - long }); return { v: .5 * r.mean + .5 * Tactics.total(end) - Math.min(12, r.risk * .6), end, risk: r.risk }; });
+    const did = run(this.played(i, f0)), list = []; yield;
+    for (const c of this.choices(a, z, T)) { const r = run(c.fn); list.push({ ...c, r, gain: Math.min(...r.map((x, k) => x.v - did[k].v)), end: r[0].end, risk: r[0].risk }); yield; }
+    list.sort((p, q) => q.gain - p.gain); const best = list[0], gave = Math.max(0, best.gain), next = list.find(c => c.name.split(' ')[0] !== best.name.split(' ')[0]);
+    let why = null, top = .4; for (const k in { ...best.end, ...did[0].end }) { const g = (best.end[k] || 0) - (did[0].end[k] || 0); if (g > top) { top = g; why = k; } } if (best.risk < did[0].risk - 6 && did[0].risk > 8) why = 'foul';
+    // was hers the only good move? every other kind of choice loses this much
+    const worse = list.length ? -Math.max(...list.filter(c => c.gain < -.05).map(c => c.gain), -99) : 0, spread = list.length ? -list[Math.floor(list.length / 2)].gain : 0;
+    const mark = gave > JUDGE.blunder ? 'blunder' : gave > JUDGE.mistake ? 'mistake' : gave > JUDGE.slip ? 'slip' : gave < JUDGE.good ? 'best' : 'good';
+    const now = Tactics.parts(a, z, { W, T }); let got = null, most = .8; for (const k in did[0].end) { const g = did[0].end[k] - (now[k] || 0); if (g > most && k !== 'ahead') { most = g; got = k; } }
+    return { boat: i, f: f0, pre, gave, mark, best, why, got, list, spread, now, end: did[0].end };
+  }
+}
+
+// ===== drills.js =====
+// Quick Drills: five plays, each about half a minute, scored with one to three stars.
+// No drawing and no page code in here, so tests can sail them. practice.js is the part you see.
+// Times called "sailing" run with the boats; the clock counts real seconds (rate = sailing seconds per real one).
+const Drills = (() => {
+  const L = FEEL.length, wind = 10;
+  const speed = a => polarSpeed(a, wind), up = bestAngles(wind).up, vu = speed(up);
+  // puts a boat down, sailing; side: 1 = starboard tack, -1 = port
+  function put(b, x, y, hdg, u, more = {}) {
+    Object.assign(b, { x, y, hdg, u, v: 0, r: 0, rudder: 0, sheet: 1, fill: 1, kite: 0, kiteWanted: false, twa: wrap(-hdg), lastSide: Math.sign(wrap(-hdg)) || 1, irons: false, astern: false, backing: false, backSide: 0, touch: 0, roll: 0, way: u, events: [] }, more);
+    b.boom = -b.lastSide * Math.min(Math.abs(b.twa), 70 * RAD) * .5; b.px = b.dx = b.x; b.py = b.dy = b.y; b.ph = b.dh = b.hdg;
+  }
+  // tells the race where each boat is: before the start (leg null) or on a leg of the course
+  function place(race, world, i, leg) {
+    const b = world.boats[i], s = race.boats[i], angle = m => wrap(Math.atan2(b.x - m.x, b.y - m.y) - (m.up ? Math.PI : 0));
+    s.gate = s.through = true; s.below = leg === null; s.at = [b.x, b.y]; s.bow = [b.x + 3.7 * Math.sin(b.hdg), b.y + 3.7 * Math.cos(b.hdg)]; s.enteredAt = 178;
+    s.bearings = race.legs.filter(m => !m.finish).map(angle); s.step = 'wait'; if (leg === null) return;
+    s.leg = leg; s.startedAt = 1; s.step = ['mark', 'leeward', 'mark', 'finish'][leg]; s.turns = s.bearings.map((a, k) => k < leg ? 270 * RAD : k === leg ? a : 0);
+  }
+  // seconds of sailing boat i is ahead of the other one
+  function lead(d, i = d.me) {
+    const { world, race } = d; d.W ||= Bot.look(world, race, Bot.numbers(world.wind)); const t = world.boats.map((b, k) => Bot.togo(Bot.sail(b, race.boats[k], race.legs), d.W)); return t[1 - i] - t[i];
+  }
+  // a sits behind z, close, pointing at her, both sailing roughly the same way
+  function onTail(a, z) {
+    const dx = z.x - a.x, dy = z.y - a.y, h = Math.atan2(dx, dy); return Math.hypot(dx, dy) < 3.2 * L && a.u > .4 && Math.abs(wrap(h - a.hdg)) < .85 && Math.abs(wrap(h - z.hdg)) < 1.15;
+  }
+  const s1 = v => `${v.toFixed(1)} s`;
+  const stars = (v, cuts) => cuts.filter(c => v >= c).length;
+
+  const LIST = [
+    { id: 'dial', name: 'Dial-up', boats: 2, limit: 67, goal: 'Break out of the dial-up and sit on its tail for 2 seconds in all.',
+      unit: v => `${s1(v)} on its tail`, better: 1,
+      setup(d, rnd) {
+        const { world, race, me } = d, it = 1 - me, x = (-1 + 2 * rnd()) * L; race.clock = 170;
+        put(world.boats[me], x - .65 * L, (-1.6 - .3 * rnd()) * L, 14 * RAD, .3); put(world.boats[it], x + .65 * L, -2 * L, -10 * RAD, .3);
+        d.good = d.bad = 0;
+      },
+      step(d, dt) {
+        const [a, z] = [d.world.boats[d.me], d.world.boats[1 - d.me]]; dt /= d.race.rate;
+        if (onTail(a, z)) d.good += dt; if (onTail(z, a)) d.bad += dt;
+        if (d.good >= 2 && d.good > d.bad) return true;
+      },
+      judge(d) {
+        const v = d.good, [a, z] = [d.world.boats[d.me], d.world.boats[1 - d.me]];
+        if (v >= 2 && v > d.bad) return [3, v, 'You control it. In a race, turn it away from the line now.'];
+        if (v >= 1 && v >= d.bad) return [2, v, 'You got there but lost it again. Ease your sails when you close in, so you do not sail past.'];
+        if (v >= 1) return [1, v, 'You had it, then it had you for longer. Ease your sails when you close in, so you do not sail past.'];
+        if (!onTail(z, a) && d.bad < 3 && a.u > .6 * vu && Math.abs(a.r) < 8 * RAD) return [1, v, 'You got away clean. Next, turn down behind its stern instead of sailing off.'];
+        return [0, v, d.bad >= 1 ? 'It controlled you. Build speed before you turn, and turn toward its stern.' : a.u < .6 * vu ? 'You ended up slow. Bear off to get speed, then turn toward its stern.' : 'You never got behind it. Turn toward its stern once you have speed.'];
+      } },
+    { id: 'gun', name: 'Final approach', boats: 1, limit: 60, goal: 'Cross the start line at full speed right at 0:00, not before.',
+      unit: v => `${s1(v)} late`, better: -1,
+      setup(d, rnd) {
+        const { world, race, me } = d, side = rnd() < .6 ? 1 : -1, deep = (4.5 + 2 * rnd()) * L; race.clock = 34 / race.rate;
+        put(world.boats[me], side * (1 + 1.6 * rnd()) * L, -deep, -side * (up + (rnd() < .5 ? 0 : 35 * RAD)), vu * .8);
+      },
+      step(d) {
+        const s = d.race.boats[d.me], b = d.world.boats[d.me]; if (s.step === 'ocs') return true;
+        if (s.startedAt !== null) { d.fast = clamp(b.u / vu, 0, 1); return true; }
+      },
+      judge(d) {
+        const s = d.race.boats[d.me]; if (s.startedAt === null) return s.step === 'ocs' ? [0, null, 'Over early. Slow down sooner: luff while you still have room below the line.'] : [0, null, 'You never got to the line. Leave earlier.'];
+        const v = s.startedAt, p = Math.round(d.fast * 100), n = v <= .7 && p >= 85 ? 3 : v <= 1.5 && p >= 70 ? 2 : v <= 4 ? 1 : 0;
+        return [n, v, n === 3 ? `Right on it, at ${p}% speed.` : v <= .7 || v <= 1.5 && p < 70 ? `Good timing but only ${p}% speed. Leave more room to build speed.` : `${p}% speed, but late. Start your run a little sooner.`];
+      } },
+    { id: 'cross', name: 'Port and starboard', boats: 2, limit: 45, hold: 13.5, goal: 'You are on port and the bot has right of way. Cross, duck or tack without a foul.',
+      unit: v => v >= 0 ? `${s1(v)} gained` : `${s1(-v)} lost`, better: 1,
+      setup(d, rnd) {
+        const { world, race, me } = d, far = 4.2 * L, x = -1 * L + rnd() * 2 * L, y = 13.5 * L, g = (-1 + 2.6 * rnd()) * L, S = Math.sin(up), C = Math.cos(up); race.clock = -30;
+        put(world.boats[me], x - (far - g) * S, y - (far - g) * C, up, vu); put(world.boats[1 - me], x + far * S, y - far * C, -up, vu);
+      },
+      judge(d) {
+        const v = d.gain, n = stars(v, [-6, -3, -1]);
+        return [n, v, n === 3 ? 'Clean, and it cost you almost nothing.' : n === 2 ? 'Clean, with a little lost.' : !n ? 'No foul, but the bot sailed away from you.' : 'Clean, but it cost you. Bear off early for a duck, or tack before you are close.'];
+      } },
+    { id: 'cover', name: 'Cover', boats: 2, limit: 45, goal: 'You lead up the beat. Stay between the bot and the mark.',
+      unit: v => v >= 0 ? `ahead by ${s1(v)}` : `behind by ${s1(-v)}`, better: 1,
+      setup(d, rnd) {
+        const { world, race, me } = d, side = rnd() < .5 ? 1 : -1, x = side * (1.5 + rnd()) * L, y = 9 * L; race.clock = -40;
+        put(world.boats[me], x, y, -side * up, vu); put(world.boats[1 - me], x + side * (.5 + .8 * rnd()) * L, y - 2 * L, -side * up, vu);
+      },
+      judge(d) {
+        const v = d.ahead, n = v <= 0 ? 0 : 1 + stars(d.gain, [-1.5, 0]);
+        return [n, v, n === 3 ? 'You gave it nothing.' : n === 2 ? 'Still ahead, a little closer.' : n ? 'Still ahead, but it gained a lot. Tack when it tacks.' : 'It got past. Tack when it tacks, and keep your dirty air on it.'];
+      } },
+    { id: 'round', name: 'Leeward mark', boats: 1, limit: 68, goal: 'Drop the kite, go in wide and come out tight, then sail upwind.',
+      unit: v => `${s1(v)}`, better: -1,
+      setup(d, rnd) {
+        const { world, race, me } = d, B = world.bottom, side = rnd() < .5 ? 1 : -1, run = bestAngles(wind).runKite; race.clock = -150;
+        put(world.boats[me], B.x + (side > 0 ? 3 + 1.5 * rnd() : -1 - 1.5 * rnd()) * L, B.y + 6 * L, -side * run, polarSpeed(run, wind, 1), { kite: 1, kiteWanted: true }); d.kite = true;
+      },
+      ready(d) { d.par = par(d); },
+      step(d) { const s = d.race.boats[d.me], b = d.world.boats[d.me]; if (s.leg === 2 && b.y > d.world.bottom.y + 2 * L) { d.done = d.t; return true; } },
+      judge(d) {
+        if (!d.done) return [0, null, 'You did not get round. The mark has to be on your right.'];
+        const v = d.done / d.race.rate, off = (d.done - d.par) / d.race.rate, n = off <= 1 ? 3 : off <= 2.5 ? 2 : off <= 6 ? 1 : 0;
+        return [n, v, off <= .05 ? 'Faster than the bot rounds it.' : `The bot does it ${s1(off)} faster.${n < 3 ? ' Start wide of the mark so you can finish close to it.' : ''}`];
+      } },
+  ];
+
+  // the same rounding, sailed by the bot in its head
+  function par(d) {
+    const { world, race, me } = d, W = Bot.look(world, race, Bot.numbers(world.wind)), s = Bot.sail(world.boats[me], race.boats[me], race.legs), dt = Bot.STEP;
+    for (let t = 0; t < 100; t += dt) {
+      const c = Bot.course(s, W); stepBoat(s.b, { rudder: Bot.rudderFor(s.b, c, W.wind), luff: !!c.luff, kite: !!c.kite }, W.wind, [s.b], dt); Bot.advance(s, W);
+      if (s.leg === 2 && s.b.y > world.bottom.y + 2 * L) return t;
+    }
+    return 100;
+  }
+
+  // the same number gives the same position again, so a retry is a fair one
+  const random = seed => { let z = (seed * 7919 + 13) % 2147483647; const r = () => (z = z * 16807 % 2147483647) / 2147483647; r(); r(); return r; };
+  // One try. setup() moves the boats of a new race into place; step() after every physics step; result once it is over.
+  class Drill {
+    constructor(def, seed, me = 0) { this.def = def; this.seed = seed; this.me = me; this.t = 0; this.result = null; }
+    setup(world, race) {
+      this.world = world; this.race = race; this.def.setup(this, random(this.seed));
+      world.boats.forEach((b, i) => place(race, world, i, race.clock > 0 ? null : this.def.id === 'round' ? 1 : 0)); race.events = [];
+      if (this.def.boats > 1 && race.clock < 0) this.start = lead(this);
+      if (this.def.ready) this.def.ready(this);
+    }
+    // the bot sails straight on until the boats have met: it has right of way, and the choice is the player's
+    get botHolds() { return this.t < (this.def.hold || 0); }
+    get left() { return Math.max(0, (this.def.limit - this.t) / this.race.rate); }
+    step(ump) {
+      if (this.result) return this.result; const { def, me, world, race } = this; this.t += world.dt;
+      const s = ump && ump.st[me], z = ump && ump.st[1 - me];
+      if (ump && this.def.hold) for (const p of ump.open) if (p.s.id === me) { ump.protest(1 - me); break; }      // it cannot speak up itself while it holds
+      if (s && (s.owed.length || s.out)) return this.end(0, null, 'You fouled the bot. Give it more room when it has right of way.');
+      if (z && (z.owed.length || z.out)) return this.end(3, null, 'You drew a penalty on the bot. That wins matches.');
+      if (!(def.step && def.step(this, world.dt)) && this.t < def.limit) return null;
+      if (this.start !== undefined) { const now = lead(this); this.ahead = now / race.rate; this.gain = (now - this.start) / race.rate; }
+      return this.end(...def.judge(this));
+    }
+    end(n, score, text) { return this.result = { stars: n, score, text }; }
+  }
+  return { LIST, Drill, onTail, lead, wind };
 })();
 
 // ===== review.js =====
@@ -2955,6 +3343,41 @@ const review = (() => {
       return { held, let_, back, hook, over };
     }
 
+    // ---- tactics: the advantage all the way through, every decision judged, and the turning points ----
+    const HANDLING = ['tack', 'gybe', 'dirty', 'low', 'high', 'reach', 'deep', 'nokite', 'kitehigh', 'luff', 'over', 'away', 'duck', 'round', 'slow', 'penalty'];
+    const PART = { control: 'control', dial: 'the dial-up', rights: 'right of way', moving: 'speed in the fight', time: 'time to get to the line', hook: 'the hook', right: 'the right-hand side', penalty: 'a penalty', ahead: 'distance sailed', side: 'the right-hand side', air: 'clear air', pin: 'a pin', cross: 'the cross', mark: 'the inside at the mark' };
+    const tac = two && N > 30 ? Tactics.study(t) : { trace: [], moments: [] }, adv = tac.trace, pct = p => `${Math.round(100 * p)}%`;
+    const advAt = f => adv.length ? adv[clamp(Math.round((f - adv[0].f) / 5), 0, adv.length - 1)] : null, share = (i, f) => { const q = advAt(f); return q ? i ? 1 - q.p : q.p : .5; };
+    if (adv.length) {
+      const DID = { tack: 'tacked', gybe: 'gybed', luff: 'luffed up', bear: 'bore away', slow: 'slowed down', circle: 'circled', held: 'sailed straight on' };
+      const WHY = (m, k) => { const up = (m.best.end[k] || 0) > 0, turn = g(m.boat, m.f, 'leg') % 2 ? 'gybe' : 'tack'; return ({
+        control: up ? 'it puts {s} on {q} tail' : 'it keeps {o} off {p} tail', dial: 'it wins the dial-up, on the right with the bow at the mast', rights: 'it leaves {s} on starboard, with right of way', moving: 'it keeps {p} speed up, and only a moving boat can turn',
+        time: 'it gets {s} to the line on time', hook: up ? 'it gets {s} the overlap to leeward, the hook' : 'it stops {o} hooking {s} from leeward', right: 'it keeps {s} on the right-hand side', ahead: 'it is the quicker way to the mark',
+        side: 'it keeps the right, so {s} [come|comes] back on starboard at the next cross', air: up ? 'it puts {o} in {p} bad air' : 'it keeps {p} air clear', pin: up ? `it pins {o}, who cannot ${turn} until {s} [do|does]` : `it stops {o} pinning {s} past the layline`,
+        cross: up ? 'it wins the next cross' : 'it avoids a late duck at the next cross', mark: 'it gets {s} the inside at the mark', foul: 'it keeps clear without a foul', penalty: 'it keeps clear without a foul' })[k] || ''; };
+      const TIP = { control: 'Before the start the boat behind is in charge. Get behind {o}, or turn before {o} can settle on {p} tail.', dial: "In a dial-up be the boat on the right, bow level with the other's mast, and leave first only with speed on.", rights: 'Meet {o} on starboard when {s} can: the boat on port has to do the keeping clear.',
+        moving: 'Speed is what lets a boat turn. Bear away for speed before trying anything else.', time: 'Keep working out the time back to the line, and lead back at about twice that.', hook: 'In the last minute stay level with or below {o}, and copy every bear-away at once.',
+        right: 'The right-hand side comes back on starboard. Give it up only for a reason.', side: 'The right-hand side comes back on starboard. Give it up only for a reason.', ahead: 'With nothing to gain from {o}, sail the fastest course.', air: 'Put {p} wind shadow on {o} and stay out of {q} own.',
+        pin: 'A boat on {p} hip stops {p} turn. Make the room first, low and fast or by slowing, or never let {o} get there.', cross: 'If the cross on port is in doubt, decide early: a clean duck, or a tack under {q} bow before it is close.', mark: 'Come to the leeward mark from the right on starboard gybe: that is the inside.', foul: 'When {s} [have|has] to keep clear, turn early and only one way.' };
+      TIP.penalty = TIP.foul;
+      for (const m of tac.moments) {
+        const i = m.boat, c = m.now, pre = m.pre, ctl = c.control || 0, mine = i ? -1 : 1, great = m.mark === 'best' && m.spread > 3.5 && m.swing > .05, bad = m.mark !== 'best' && m.mark !== 'good'; if (!bad && !great) continue;
+        const where = pre ? ctl < -2 ? 'with {o} on {p} tail' : ctl > 2 ? 'while on {q} tail' : Math.abs(c.dial || 0) > 1 ? 'in the dial-up' : m.T / R < 25 ? `with ${mmss(m.T / R)} to the gun` : `${len(m.d)} from {o}` : `on the ${LEG[Math.min(3, g(i, m.f, 'leg'))]}${m.d < 5 ? `, ${len(m.d)} from {o}` : ''}`;
+        const why = m.why ? WHY(m, m.why) : '', was = pct(share(i, m.f)), then = pct(share(i, m.f + Math.round(8 * S)));
+        const text = bad ? `${{ slip: 'A small slip', mistake: 'A mistake', blunder: 'A blunder' }[m.mark]}: {p} chances went from ${was} to ${then}. Better was to ${m.best.name.replace(/\bits\b/g, '{q}').replace(/\bit\b/g, '{o}')}${why ? `: ${why}` : ''}.`
+          : `The right move, and it mattered: most other choices here give away ${one(m.spread)} s or more. {P} chances went from ${was} to ${then}.`;
+        add(i, 'move', m.f - 2 * S, m.f + Math.round((pre ? 9 : 12) * S), `{S} ${DID[m.kind]} ${where}`, text, bad ? TIP[m.why] || '' : '', { weight: bad ? 2 + m.gave : 1 + m.spread * .3, mark: bad ? m.mark : 'best', gave: m.gave, why: m.why, better: bad ? m.best.name : null, pre });
+      }
+      // turning points: where the advantage moved most, whoever was to blame, and through what
+      const span = Math.round(8 * S / 5), turns = [];
+      for (let j = 0; j + span < adv.length; j++) { const d = adv[j + span].p - adv[j].p; if (Math.abs(d) < .17) continue; const last = turns.at(-1); if (last && j - last.j < span * 1.5) { if (Math.abs(d) > Math.abs(last.d)) Object.assign(last, { j, d }); } else turns.push({ j, d }); }
+      for (const q of turns) { const A = adv[q.j], Z = adv[q.j + span], i = q.d > 0 ? 1 : 0; let k = null, top = 0; for (const x in { ...A.parts, ...Z.parts }) { const dv = ((Z.parts[x] || 0) - (A.parts[x] || 0)) * (i ? 1 : -1); if (dv > top) { top = dv; k = x; } } if (!k) continue;      // i = the boat that lost ground
+        const LOST = { control: A.parts.control * (i ? -1 : 1) > 1.5 ? '{S} lost control of {o}' : '{O} got control of {s}', dial: '{S} lost the dial-up', rights: '{S} lost right of way', moving: '{S} lost {p} speed beside {o}', time: '{S} ran short of time for the line', hook: '{O} hooked {s} from leeward', right: '{S} lost the right-hand side', penalty: '{S} got a penalty', ahead: '{O} sailed away from {s}', side: '{S} lost the right-hand side', air: '{S} fell into {q} bad air', pin: '{O} pinned {s}', cross: '{S} lost the cross', mark: '{O} took the inside at the mark' }[k];
+        const blame = boats[i].found.find(x => x.kind === 'move' && x.mark !== 'best' && x.f > A.f - 12 * S && x.f < Z.f);
+        add(i, 'swing', A.f - 2 * S, Z.f + 2 * S, LOST, `{P} chances went from ${pct(i ? 1 - A.p : A.p)} to ${pct(i ? 1 - Z.p : Z.p)} in ${Math.round(secs(Z.f - A.f))} s, mostly through ${PART[k]}.${blame ? ` It began when ${blame.title[0].toLowerCase()}${blame.title.slice(1)}.` : ''}`, TIP[k] || '', { weight: 1.5 + Math.abs(q.d) * 12, mark: 'turn', why: k, pre: A.f < gun, swing: Math.abs(q.d) });
+      }
+    }
+    for (const B of boats) for (const q of B.found) q.tactic = !HANDLING.includes(q.kind);
     for (const B of boats) { B.found.forEach(q => { q.f = clamp(Math.round(q.f), 0, N - 1); q.to = clamp(Math.round(q.to), q.f + 1, N - 1); q.clock = clock(q.kind === 'foul' || q.kind === 'missed' ? q.f + 4 * S * R : q.f); q.weight = Math.max(q.weight, q.cost || 0); }); B.found.sort((p, q) => q.weight - p.weight); }
 
     // ---- who led, and what settled it ----
@@ -2965,6 +3388,8 @@ const review = (() => {
     const KIND = { start: 'the start', tack: 'extra tacks', gybe: 'extra gybes', dirty: 'bad air', low: 'sailing too low', high: 'pinching', reach: 'sailing too high downwind', deep: 'sailing too deep', nokite: 'a missing spinnaker', kitehigh: 'the spinnaker on a close course', luff: 'stopping', over: 'overstanding', away: 'sailing the wrong way', duck: 'ducking', round: 'mark roundings', penalty: 'penalty turns', slow: 'getting back to speed' };
     let decided = null;
     if (two && (winner ?? ahead) !== null && lead.length) { const w = winner ?? ahead, l = 1 - w; let top = 0; for (const k in KIND) { const d = (boats[l].sums[k] || 0) - (boats[w].sums[k] || 0); if (d > top + .01) { top = d; decided = { kind: k, name: KIND[k], loser: boats[l].sums[k] || 0, winner: boats[w].sums[k] || 0, gap: d, boat: l }; } } if (top < .7) decided = null; }
+    // what decided it, tactically: the worst choice or the biggest turn against the boat that lost
+    const loser = two && (winner ?? ahead) != null ? 1 - (winner ?? ahead) : null, turned = loser == null ? null : boats[loser].found.filter(q => q.tactic && (q.kind === 'move' ? q.mark !== 'best' : true)).sort((p, q) => q.weight - p.weight)[0] || null;
     // ---- the race in words, section by section ----
     const story = two ? t.sections().filter(q => q.b - q.a > 5 && !(q.a > 0 && q.name === 'Start')).map(q => {
       const at = f => { let v = null; for (const x of lead) if (x.f <= f) v = x.v; else break; return v; }, who = v => names[v > 0 ? 0 : 1], ahead = v => Math.abs(v) < .3 ? 'The boats were level' : `${who(v).s} led by ${one(Math.abs(v))} s`, out = [], more = [], cap = x => x[0].toUpperCase() + x.slice(1);
@@ -2980,12 +3405,13 @@ const review = (() => {
       } else {
         const a = at(q.name === 'First beat' ? Math.min(q.b - 1, gun + Math.round(5 * S * R)) : q.a), z = at(q.b); if (a == null || z == null) return null; const gain = z - a, i = gain < 0 ? 0 : 1, small = Math.abs(gain) < .3;      // i lost ground
         out.push(small ? `${ahead(z)}, and nobody gained.` : a * z < 0 && Math.abs(z) > .3 ? `${who(z).s} went from ${one(Math.abs(a))} s behind to ${one(Math.abs(z))} s ahead.` : `${names[1 - i].s} gained ${one(Math.abs(gain))} s. ${ahead(z)} at the end of it.`);
-        if (!small) { const sum = {}; for (const p of boats[i].parts || []) { const share = Math.max(0, Math.min(p.b, q.b) - Math.max(p.a, q.a)) / Math.max(1, p.b - p.a); if (share) sum[p.k] = (sum[p.k] || 0) + p.cost * share; } const [k, v] = Object.entries(sum).sort((x, y) => y[1] - x[1])[0] || []; if (v > .3) more.push(`${cap(names[i].you ? 'your' : names[i].bot ? "the bot's" : names[i].p)} time went on ${KIND[k] || k}: ${one(v)} s.`); }
+        const A = advAt(q.a), Z = advAt(q.b); if (A && Z && Math.abs(Z.p - A.p) > .08) { const up = Z.p > A.p ? 0 : 1; let k = null, top = .3; for (const x in { ...A.parts, ...Z.parts }) { const dv = ((Z.parts[x] || 0) - (A.parts[x] || 0)) * (up ? -1 : 1); if (dv > top) { top = dv; k = x; } }
+          more.push(`Tactically ${names[up].o} gained: ${names[up].p} chances went from ${pct(up ? 1 - A.p : A.p)} to ${pct(up ? 1 - Z.p : Z.p)}${k ? `, mostly through ${PART[k]}` : ''}.`); }
       }
-      const B = boats.flatMap(b => b.found).filter(x => x.f >= q.a - 5 && x.f <= q.b).sort((x, y) => y.weight - x.weight)[0]; const key = B && (`The moment that mattered most: ${mmss(B.clock)}, ${B.title[0].toLowerCase()}${B.title.slice(1)}${B.title.includes(names[B.boat].o) || B.title.includes(names[B.boat].s) || /^(You|The bot)/.test(B.title) ? '' : ` (${names[B.boat].o})`}.`);
+      const B = boats.flatMap(b => b.found).filter(x => x.f >= q.a - 5 && x.f <= q.b).sort((x, y) => y.tactic - x.tactic || y.weight - x.weight)[0]; const key = B && (`The moment that mattered most: ${mmss(B.clock)}, ${B.title[0].toLowerCase()}${B.title.slice(1)}${B.title.includes(names[B.boat].o) || B.title.includes(names[B.boat].s) || /^(You|The bot)/.test(B.title) ? '' : ` (${names[B.boat].o})`}.`);
       return { name: q.name, f: q.a, to: q.b, clock: clock(q.a), from: B ? B.f : q.a, until: B ? B.to : Math.min(q.b, q.a + 200), lines: [key, out.join(' '), more.join(' ')].filter(Boolean) };
     }).filter(Boolean) : [];
-    return { boats, lead, gun, winner, ahead, margin, home, out, decided, first, KIND, base, story };
+    return { boats, lead, gun, winner, ahead, margin, home, out, decided, turned, first, KIND, base, story, adv, share };
   };
 })();
 // ---- the coach: the same measurements, while the race is on ----
@@ -2994,6 +3420,39 @@ class Coach {
   constructor(tape, names) {
     this.t = tape; this.names = names; this.W = tape.course(); this.S = 1 / TAPE_DT; this.k = this.S * tape.rate; this.f = 0; this.calls = 0; this.fouls = 0; this.events = 0; this.met = 0;
     this.b = tape.rows.map(() => ({ wait: [], since: {}, told: {}, turns: [], lose: [], f0: 0, lost: 0 })); this.lead = null;
+  }
+  // ---- tactics while the race is on: who stands better, and was that the right move? ----
+  tactics(f, c, out, put, holds) {
+    const { t, W, k } = this, N = i => this.names[i], O = i => this.names[1 - i], R = t.rate;
+    const a = Tactics.stand(t, 0, f, W), z = Tactics.stand(t, 1, f, W); if (a.gone || z.gone) { this.adv = null; return; }
+    const C = { W, T: c * R }, P = Tactics.parts(a, z, C), p = 1 / (1 + Math.exp(-Tactics.total(P) * Tactics.sharp(a, z, C))); this.adv = this.adv == null ? p : this.adv + (p - this.adv) * .12; this.parts = P;
+    const J = this.judge ||= new Judge(t), DID = { tack: 'tack', gybe: 'gybe', luff: 'luff', bear: 'bear-away', circle: 'circle', slow: 'slow-down' };
+    // the positions that decide things, said once when they arise. v = the item seen from boat i
+    t.rows.forEach((_, i) => {
+      const v = x => (P[x] || 0) * (i ? -1 : 1), me = N(i), her = O(i), him = her.o, his = her.bot ? "the bot's" : her.p, turn = a.leg % 2 ? 'gybe' : 'tack', say = (key, on, sec, bad, good) => { if (!holds(i, key, on, sec, 30)) return; if (me.bot) { if (her.you && good) out.push({ boat: 1 - i, mood: 'good', text: good, f }); } else put(i, 'bad', bad, ''); };
+      say('hook', c > 2 && v('hook') < -1.6, .6, `${her.s} has hooked you from leeward. Go head to wind now and start on port.`, 'Good hook: the bot cannot bear away for speed. Hold it there, then go first.');
+      say('pin', c <= 0 && v('pin') < -1.4, 1.5, `You are pinned: ${him} ${her.you ? 'are' : 'is'} on your hip and you cannot ${turn}. Slow down or sail low to break out.`, `Good pin: the bot cannot ${turn} until you do. Take it past the layline.`);
+      say('cross', c <= 0 && v('cross') < -1, .5, `You cannot cross ${him} on port. Duck early and cleanly, or tack under ${his} bow now.`, 'You have starboard and the bot cannot cross. Hold your course.');
+      say('mark', c <= 0 && v('mark') < -1.6, 1.5, `${her.s} ${her.you ? 'have' : 'has'} the inside for the leeward mark. Gybe across to ${his} right while there is room.`, 'You have the inside for the mark. Keep the bot on your left.');
+    });
+    // moves: once a turn or a stop is over, the judge sails it and the other choices ahead
+    this.mv ||= [null, null]; this.jobs ||= [];
+    t.rows.forEach((_, i) => {
+      const r = t.get(i, f, 'r'), b = t.at(i, f); let m = this.mv[i]; if (b.step === 'enter' || b.owed && b.gun) { this.mv[i] = null; return; }
+      if (Math.abs(r) > 10 * RAD) { m = this.mv[i] ||= { f0: f, net: 0, side: t.get(i, f - 1, 'lastSide'), twa: Math.abs(t.at(i, f - 1).twa), quiet: 0, min: 9 }; m.net += r * TAPE_DT; m.quiet = 0; m.f1 = f; m.min = Math.min(m.min, Math.abs(b.twa)); }
+      else if (m && ++m.quiet > 6) { this.mv[i] = null; const deg = Math.abs(m.net) / RAD, turned = b.lastSide !== m.side, kind = deg > 250 ? 'circle' : turned ? (m.min < Math.PI / 2 ? 'tack' : 'gybe') : deg >= 40 ? (Math.abs(b.twa) < m.twa ? 'luff' : 'bear') : null;
+        const leg = b.gun ? W.legs[Math.min(3, b.leg)] : null, atMark = leg && !leg.finish && Math.hypot(b.x - leg.x, b.y - leg.y) < 3.2 * FEEL.length;
+        if (kind && !atMark && this.jobs.length < 3) this.jobs.push({ i, kind, f: Math.max(0, m.f0 - 3), g: null }); }
+    });
+    const job = this.jobs[0]; if (!job) return; job.g ||= J.think(job.i, job.f);
+    for (let n = 0; n < 3; n++) { const q = job.g.next(); if (!q.done) continue; this.jobs.shift(); const m = q.value; if (!m || f - job.f > 9 * this.S) return;
+      const i = job.i, me = N(i), her = O(i), noun = DID[job.kind], bad = m.mark === 'mistake' || m.mark === 'blunder' || m.mark === 'slip' && me.you, name = me.bot ? m.best.name.replace(/\bits\b/g, 'your').replace(/\bit\b/g, 'you') : her.bot ? m.best.name : m.best.name.replace(/\bits\b/g, her.p).replace(/\bit\b/g, her.o);
+      const fit = (...x) => x.find(q => q.length < 124) || x.at(-1), WHY = { control: (m.best.end.control || 0) > 0 ? 'that wins control' : 'that keeps control away from the other boat', dial: 'that wins the dial-up', rights: 'that keeps right of way', moving: 'that keeps speed to turn with', time: 'that gets to the line on time', hook: 'that decides the hook', right: 'that keeps the right', side: 'that keeps the right for the next cross', ahead: 'that is quicker', air: 'that keeps clear air', pin: 'that settles the pin', cross: 'that wins the cross', mark: 'that gets the inside at the mark', foul: 'that keeps clear', penalty: 'that keeps clear' }[m.why];
+      const GOT = { control: (m.end.control || 0) > 1 ? ['it put you on its tail', 'it is on your tail now'] : ['it kept the bot off your tail', 'it kept you off its tail'], dial: ['it won you the dial-up', 'it won the dial-up'], rights: ['it gave you right of way', 'it has right of way now'], moving: ['it kept your speed up', 'it kept its speed up'], time: ['it gets you to the line on time', 'it gets it to the line on time'],
+        hook: ['it got you the hook to leeward', 'it has hooked you to leeward'], right: ['it won you the right-hand side', 'it took the right-hand side'], side: ['it won you the right for the next cross', 'it took the right for the next cross'], air: ['it gave the bot your bad air', 'you are in its bad air'], pin: ['it pinned the bot', 'it has you pinned'], cross: ['it won you the cross', 'it won the cross'], mark: ['it got you the inside at the mark', 'it took the inside at the mark'] }[m.got];
+      if (bad && (m.mark !== 'slip' || m.gave > 2.2)) put(i, m.mark === 'slip' ? 'tip' : 'bad', fit(`${{ slip: 'Not the best move', mistake: 'Wrong move', blunder: 'Blunder' }[m.mark]}. Better: ${name}${WHY ? `; ${WHY}` : ''}.`, `${m.mark === 'slip' ? 'Not the best move' : 'Wrong move'}. Better: ${name}.`), m.mark === 'slip' ? '' : fit(`Bot's mistake with that ${noun}. It should ${name}${WHY ? `; ${WHY}` : ''}.`, `Bot's mistake with that ${noun}. It should ${name}.`));
+      else if (m.mark === 'best' && m.spread > 3.5 && GOT && her.bot | me.bot) put(i, 'good', `Right move: ${GOT[0]}. Most other choices lose ground here.`, m.spread > 6 ? `Good ${noun} by the bot: ${GOT[1]}.` : '');
+      return; }
   }
   tick() {
     const { t, W, S, k } = this, n = W.n, L = FEEL.length, R = t.rate, out = [], f = t.n - 1, two = t.rows.length > 1, c = t.clock[f]; if (f < this.f || f < 1) return out; this.f = f + 1;
@@ -3026,7 +3485,7 @@ class Coach {
       if (b.lastSide !== was && b.step !== 'done') { const m = { f, tack: a < Math.PI / 2, leg: b.leg, gap: B.turns.length ? f - B.turns.at(-1).f : 1e9, air: [2, 8, 14, 20].some(x => f - x > 0 && t.get(i, f - x, 'shadow') > .1), d }; B.turns.push(m); if (on && B.f0 && f - B.f0 > S) B.wait.push({ type: 'turn', m, at: f + 6 * S, from: Math.max(B.f0, f - S) }); }
       // moves whose effect is in
       for (const w of B.wait.splice(0)) {
-        if (f < w.at) { B.wait.push(w); continue; } if (!on || !(w.from in B.lose)) continue; const cost = lose(f) - lose(w.from);
+        if (f < w.at) { B.wait.push(w); continue; } if (two || !on || !(w.from in B.lose)) continue; const cost = lose(f) - lose(w.from);
         if (w.type === 'round') { if (cost > .8) put(i, 'bad', `Slow rounding: it cost you ${one(cost)} s. ${b.leg % 2 ? 'Turn once and hoist straight away.' : 'Come in wide, leave tight to the mark.'}`, `Bot's mistake: a slow rounding, ${one(cost)} s lost.`); else put(i, 'good', 'Clean rounding.', ''); continue; }
         const { m } = w, word = m.tack ? 'tack' : 'gybe', into = b.shadow > .1, onto = q && q.shadow > .12, owed = t.get(i, w.from, 'owed') > 0; if (owed || m.leg !== b.leg) continue;
         const price = (m.tack ? n.tack : n.gybe) / R;
@@ -3038,7 +3497,7 @@ class Coach {
         else if (cost > .7 * price && cost > .3) put(i, 'tip', `That extra ${word} cost ${one(cost)} s. Only turn again for a reason.`, '');
         else put(i, 'good', `Good ${word}: it cost you almost nothing.`, '');
       }
-      if (on) {      // habits while sailing
+      if (on && !two) {      // habits while sailing alone: with another boat there, the line is about tactics
         const leg = W.legs[b.leg], quiet = B.turns.length && f - B.turns.at(-1).f < 7 * S || f - B.f0 < 8 * S, near = leg && !leg.finish && Math.hypot(b.x - leg.x, b.y - leg.y) < 3 * L, free = !quiet && !near && !b.owed;
         if (holds(i, 'air', free && b.shadow > .12, 1.6)) put(i, 'bad', `You are in ${its(i)} bad air. ${leg.up ? 'Tack away' : 'Gybe away'}, or steer out of it.`, "Bot's mistake: it is sitting in your bad air.");
         if (leg && leg.up) {
@@ -3051,7 +3510,7 @@ class Coach {
           if (holds(i, 'reach', free && !leg.finish && Math.abs(leg.x - b.x) < .5 * (b.y - leg.y) && a < n.run - 16 * RAD, 2)) put(i, 'tip', `Too high for this run. Bear away to about ${Math.round(n.run / RAD)}\u00b0.`, '');
         }
         if (holds(i, 'slow', b.u < .35 * n.vu && !b.owed && f - B.f0 > 4 * S, 1.5)) put(i, 'bad', 'You have almost stopped. Bear away and get the boat moving.', "Bot's mistake: it has almost stopped.");
-      } else if (two && c > 0 && c < 180) {      // before the start
+      } else if (!on && two && c > 0 && c < 180) {      // before the start
         const mine = t.tailed(i, f), dial = d < 2.6 && a < 50 * RAD && Math.abs(q.twa) < 50 * RAD && b.u < 1.4 && q.u < 1.4; if (dial) this.met = f;
         if (holds(i, 'tail', mine, .9, 20)) { const T = B.turns.at(-1), bad = T && f - T.f < 4 * k, way = b.lastSide < 0 ? 'Bear away and gybe out.' : 'Stop hard, then turn away.';
           if (N(i).you) put(i, 'bad', bad ? `Bad ${T.tack ? 'tack' : 'gybe'}: it let ${him(i)} get on your tail. ${way}` : `${O(i).s} is on your tail. ${way}`);
@@ -3062,6 +3521,7 @@ class Coach {
           if (holds(i, 'go', want > c && a > 60 * RAD, .3, 60)) put(i, 'urgent', `Go for the line now: it is about ${Math.round(want)} s away and the gun is in ${Math.round(c)}.`, ''); }
       }
     });
+    if (two && c < 179.5) this.tactics(f, c, out, put, holds);
     if (two && c <= 0) { const [A, Y] = this.b; const done = t.rows.some((_, i) => t.at(i, f).step === 'done'); if (!done && A.need !== undefined && Y.need !== undefined) this.lead = (Y.need - A.need) / R; }
     // the first crossing
     if (two && !this.crossed && c > 100 && c < 178) { const A = t.at(0, f), Y = t.at(1, f); if (A.x > Y.x + .3 * L && A.y < 3 * L) { this.crossed = true; const low = A.y < Y.y, from = Math.max(0, f - 8 * k); let free = true; for (let x = from; x < f; x += 5) if (t.dist(x) < 2.6 && t.get(0, x, 'u') < 1.2) free = false;
@@ -3203,7 +3663,7 @@ class Scene {
         const [lo, hi] = { enter: [-17, 4 * L + 6], duck: [-24, 14], ocs: [-24, 12], wait: [-34, 8], start: [-20, 16] }[step];
         add(x1, lo); add(x1, hi);
       } else {
-        add(b.dx, b.dy, world.boats.length > 1 || step === 'done' ? 17 : 38);
+        add(b.dx, b.dy, world.boats.length > 1 || step === 'done' || this.close ? 17 : 38);
         const [gx, gy] = step === 'finish' ? [clamp(b.dx, x1, x2), 0] : step === 'leeward' ? [world.bottom.x, world.bottom.y] : [T.x, T.y];
         if (step && step !== 'done' && Math.hypot(b.dx - gx, b.dy - gy) < 11 * L) add(gx, gy, 19);
       }
@@ -3341,7 +3801,7 @@ class Scene {
     const g = this.g, { x1, x2 } = world.line, len = x2 - x1, y = this.Y(0), last = race.clock < 60;
     const down = this.goDown(world, race), up = this.teams(race, 'start'), wait = this.teams(race, 'wait'), end = this.teams(race, 'finish');
     if (label) {
-      const say = (t, dy) => this.boatAt(this.X(x1) + 104, y + dy, 92) || this.box(t, this.X(x1) + 12, y + dy, { size: 16, bold: true, ax: 0 });
+      const say = (t, dy) => this.boatAt(this.X(x1) + 104, y + dy, 92) || this.box(t, this.X(x1) + 12, y + dy, { size: 16, bold: true, ax: 0, keep: true });
       if (down.length) {      // makes way for a moment when a boat's own message is there
         const x = this.X((x1 + x2) / 2), busy = this.pops.some(p => Math.abs(this.X(p.b.dx) - x) < 160 && Math.abs(this.Y(p.b.dy) - 5.6 * this.z - 16 - y) < 44);
         const free = [0, 92, -92].map(d => x + d).find(q => q >= this.X(x1) && q <= this.X(x2) && q - 80 > this.pad.l && q + 80 < this.w - this.pad.r && !this.boatAt(q, y - 22, 80));      // never on top of a boat
@@ -3367,7 +3827,7 @@ class Scene {
     const tip = (c, k) => { g.save(); g.translate(x + r * Math.cos(a1), y + r * Math.sin(a1)); g.rotate(a1 + Math.PI / 2); g.fillStyle = c; g.beginPath(); g.moveTo(13 + k, 0); g.lineTo(-5 - k, 9 + k); g.lineTo(-5 - k, -9 - k); g.fill(); g.restore(); };
     g.lineCap = 'butt'; g.lineJoin = 'miter'; arc('rgba(6,34,44,.55)', 9); tip('rgba(6,34,44,.55)', 2.5); arc(PALE, 5); tip(PALE, 0);
     const ly = y - up * (r + 34), near = world.boats.some(b => Math.hypot(b.x - T.x, b.y - T.y) < 3 * FEEL.length);      // by then she knows
-    if (!near && ly - 14 > this.pad.t && ly + 14 < this.h - this.pad.b) this.box('Go round clockwise, mark on your right', x, ly, { size: 14, bold: true });
+    if (!near && ly - 14 > this.pad.t && ly + 14 < this.h - this.pad.b) this.box('Go round clockwise, mark on your right', x, ly, { size: 14, bold: true, keep: true });
   }
   hull() {
     const g = this.g; g.beginPath(); g.moveTo(0, 3.7);
@@ -3560,10 +4020,10 @@ const $ = s => document.querySelector(s);
 const LAYOUT = [
   [['protest', 'KeyQ', 'Q', 'Protest'], ['kite', 'KeyW', 'W', 'Kite'], ['hail', 'KeyF', 'F', 'Hail'],
     ['left', 'KeyA', 'A', 'Left'], ['luff', 'KeyS', 'S', 'Luff'], ['right', 'KeyD', 'D', 'Right'],
-    ['hardLeft', 'KeyZ', 'Z', 'Hard'], null, ['hardRight', 'KeyC', 'C', 'Hard']],
+    ['hardLeft', 'KeyZ', 'Z', 'Hard'], ['mind', 'KeyX', 'X', 'Mind'], ['hardRight', 'KeyC', 'C', 'Hard']],
   [['protest', 'KeyM', 'M', 'Protest'], ['kite', 'ArrowUp', '\u2191', 'Kite'], ['hail', 'Slash', '/', 'Hail'],
     ['left', 'ArrowLeft', '\u2190', 'Left'], ['luff', 'ArrowDown', '\u2193', 'Luff'], ['right', 'ArrowRight', '\u2192', 'Right'],
-    ['hardLeft', 'Comma', ',', 'Hard'], null, ['hardRight', 'Period', '.', 'Hard']]];
+    ['hardLeft', 'Comma', ',', 'Hard'], ['mind', 'KeyX', 'X', 'Mind'], ['hardRight', 'Period', '.', 'Hard']]];
 const KEYS = LAYOUT.map(l => Object.fromEntries(l.filter(Boolean).map(([k, code]) => [code, k])));
 const keyPad = i => `<div class="keys">${LAYOUT[i].map(q => q ? `<div data-k="${q[0]}"><kbd>${q[2]}</kbd><span>${q[3]}</span></div>` : '<i></i>').join('')}</div>`;
 // the dial: wind from the top, the boat turns inside it, notches at the best angles
@@ -3572,37 +4032,41 @@ const saved = (() => { try { return JSON.parse(localStorage.getItem('matchrace')
 // Seconds of sailing per second on screen. 2.25 moves the boats as fast across the
 // screen, in boat lengths, as in jack's recording of Team Racing Online.
 const PACE = [1.5, 2.25, 3];
-const opt = { wind: [6, 10, 14, 18].includes(saved.wind) ? saved.wind : 10, pace: saved.v === 2 && PACE.includes(saved.pace) ? saved.pace : PACE[1], v: 2, umpire: ['match', 'fleet', 'off'].includes(saved.umpire) ? saved.umpire : 'match' };
+const opt = { wind: [6, 10, 14, 18].includes(saved.wind) ? saved.wind : 10, pace: saved.v === 2 && PACE.includes(saved.pace) ? saved.pace : PACE[1], v: 2, umpire: ['match', 'fleet', 'off'].includes(saved.umpire) ? saved.umpire : 'match', side: saved.side === 'yellow' ? 'yellow' : 'blue' };
 const save = () => { try { localStorage.setItem('matchrace', JSON.stringify(opt)); } catch { } };
 
 const calls = new Calls();
 const scene = new Scene($('#sea'));
 let world, helms, waiting = false, race = null, guides = [], guideAt = 0, playing = false, players = 1, humans = 1, bot = null, acc = 0, last = 0;
 
-// n = boats on the water; withBot = the last one is sailed by the bot
+// n = boats on the water; withBot = one is sailed by the bot: Yellow, or Blue when the player chose Yellow (opt.side).
+// own(i) = boat i is sailed by a person; mine(i) = the boat that key set i steers.
+const own = i => !bot || i !== bot.i, mine = i => bot ? 1 - bot.i : Math.min(i, humans - 1);
 const BOT = typeof Bot === 'function';
-function begin(n, demo, withBot, why = 'left') {
-  coach.leave(why);
-  players = n; withBot = !!withBot && BOT; humans = withBot ? n - 1 : n; world = makeWorld(n, opt.wind); race = demo ? null : makeRace(world, opt.pace); guides = []; guideAt = 0; calls.begin(world, race, opt.umpire); helms = world.boats.map(b => new Helm(b)); acc = 0; letGo();
-  bot = withBot ? new Bot(n - 1, helms[n - 1], { hail: () => calls.hail(n - 1), protest: () => protest(n - 1), pace: opt.pace }) : null;
+// setup(world, race) moves everything somewhere else first: a drill starts in the middle of a play
+function begin(n, demo, withBot, why = 'left', setup = null) {
+  coach.leave(why); practice.leave(setup);
+  players = n; withBot = !!withBot && BOT; humans = withBot ? n - 1 : n; world = makeWorld(n, setup ? Drills.wind : opt.wind); race = demo ? null : makeRace(world, opt.pace); if (setup) setup(world, race); guides = []; guideAt = 0; calls.begin(world, race, setup ? 'match' : opt.umpire); helms = world.boats.map(b => new Helm(b)); acc = 0; letGo();
+  const bi = withBot ? opt.side === 'yellow' && !setup ? 0 : n - 1 : -1; bot = withBot ? new Bot(bi, helms[bi], { hail: () => calls.hail(bi), protest: () => protest(bi), pace: opt.pace }) : null;
   coach.begin(demo);
   UMP.answer = Math.max(4, 2.7 * opt.pace);      // a player always gets about 2.7 real seconds to answer a hail
   UMP.protestIn = 4 * opt.pace;                  // and 4 real seconds to protest a foul
   waiting = !demo; $('#ready').hidden = demo; $('#ready b').textContent = 'Ready?'; $('#go').textContent = 'Start the clock';     // nothing moves until the first key, so there is time to read
   if (!demo) helms.forEach((h, i) => { h.mode = 'hold'; h.heading = world.boats[i].hdg; });
-  scene.reset(world); scene.crew = withBot ? n - 1 : -1; playing = scene.live = !demo; $('#menu').hidden = !demo; $('#bar').hidden = $('#cards').hidden = $('#guides').hidden = demo; $('#result').hidden = true; $('#result').dataset.home = ''; document.body.dataset.players = n; document.body.classList.toggle('bot', withBot); $('#touch').hidden = demo; $('#ready').classList.remove('paused');
-  const card = i => `<section class="card t${i}${i >= humans ? ' crewed' : ''}" aria-label="${TEAM[i].name} boat">${DIAL}
-    <div class="read"><div><strong class="kt">0.0</strong><span>kt</span></div><div class="meter"><i></i></div><b class="lap"></b><b class="mode"></b><span class="ang"></span><span class="air"></span><span class="rival"></span><span class="turns">${i ? 'M protests' : 'Q protests'}, hard turns ${i ? '&nbsp;,&nbsp; .' : 'Z C'}</span></div>${keyPad(i)}</section>`;
+  scene.reset(world); scene.crew = bi; playing = scene.live = !demo; $('#menu').hidden = !demo; $('#bar').hidden = $('#cards').hidden = $('#guides').hidden = demo; $('#result').hidden = true; $('#result').dataset.home = ''; document.body.dataset.players = n; document.body.classList.toggle('bot', withBot); $('#touch').hidden = demo; $('#ready').classList.remove('paused');
+  const pad = i => withBot ? 0 : i, card = i => `<section class="card t${i}${i === bi ? ' crewed' : ''}" aria-label="${TEAM[i].name} boat">${DIAL}
+    <div class="read"><div><strong class="kt">0.0</strong><span>kt</span></div><div class="meter"><i></i></div><b class="lap"></b><b class="mode"></b><span class="ang"></span><span class="air"></span><span class="rival"></span><span class="turns">${pad(i) ? 'M protests' : 'Q protests'}, hard turns ${pad(i) ? '&nbsp;,&nbsp; .' : 'Z C'}${withBot ? ', X reads its mind' : ''}</span></div>${keyPad(pad(i))}</section>`;
   $('#cards').innerHTML = demo ? '' : card(0) + '<canvas id="map" aria-label="Map of the course"></canvas>' + (n > 1 ? card(1) : '');
-  $('#guides').innerHTML = demo ? '' : world.boats.map((b, i) => `<section class="guide t${i}" aria-label="What ${TEAM[i].name} does now">
+  $('#guides').innerHTML = demo ? '' : world.boats.map((b, i) => `<section class="guide t${i}${i === bi ? ' crewed' : ''}" aria-label="What ${TEAM[i].name} does now">
     <h2 aria-live="polite"></h2><div class="due"></div></section>`).join('');
   advance(0); if (!demo) guide();
-  measure();
+  mind.begin(); measure();
 }
 function syncBar() {
   document.querySelectorAll('[data-wind]').forEach(e => e.setAttribute('aria-pressed', +e.dataset.wind === opt.wind));
   document.querySelectorAll('[data-pace]').forEach(e => e.setAttribute('aria-pressed', +e.dataset.pace === opt.pace));
   document.querySelectorAll('[data-umpire]').forEach(e => e.setAttribute('aria-pressed', e.dataset.umpire === opt.umpire));
+  document.querySelectorAll('[data-side]').forEach(e => e.setAttribute('aria-pressed', e.dataset.side === opt.side));
   if (world) world.wind = opt.wind; save();
 }
 
@@ -3629,7 +4093,7 @@ const lap = s => !s || s.startedAt === null ? '' : s.step === 'done' ? (s.out ? 
 function hud() {
   document.querySelectorAll('.card').forEach((el, i) => {
     const b = world.boats[i], h = helms[i], set = (s, v) => { const e = el.querySelector(s); if (e.textContent !== v) e.textContent = v; };
-    set('.kt', (Math.abs(b.u) < .03 ? 0 : b.u / KT).toFixed(1)); set('.mode', i >= humans && bot.play || describe(b, h)); set('.rival', i < humans && bot && bot.play ? `Yellow: ${bot.play}` : ''); set('.lap', lap(race && race.boats[i]));
+    set('.kt', (Math.abs(b.u) < .03 ? 0 : b.u / KT).toFixed(1)); set('.mode', !own(i) && mind.say() || describe(b, h)); set('.rival', own(i) && bot && bot.play ? `${TEAM[bot.i].name}: ${mind.say()}` : ''); set('.lap', lap(race && race.boats[i]));
     set('.ang', `${Math.round(Math.abs(b.twa) / RAD)}\u00b0, ${hint(b).toLowerCase()}`); set('.read .air', `Wind ${b.tws.toFixed(0)} kt`);
     el.querySelector('.ship').setAttribute('transform', `rotate(${(b.dh / RAD).toFixed(1)})`);
     const A = bestAngles(world.wind), run = b.kiteWanted ? A.runKite : A.run, key = `${A.up} ${run}`, G = el.querySelector('.best');
@@ -3639,7 +4103,7 @@ function hud() {
     el.querySelectorAll('[data-k]').forEach(k => k.classList.toggle('on', !!h[k.dataset.k]));
   });
   scene.map($('#map'), world);
-  $('#touch [data-k="kite"]').classList.toggle('up', helms[0].kite);
+  $('#touch [data-k="kite"]').classList.toggle('up', helms[mine(0)].kite);
 }
 
 // ---- the race panels ----
@@ -3651,7 +4115,7 @@ function guide() {
   document.querySelectorAll('.guide').forEach((el, i) => {
     const q = guides[i], st = race.boats[i].step;
     const set = (s, v) => { const e = el.querySelector(s); if (e.textContent !== v) e.textContent = v; };
-    el.classList.toggle('gone', st !== 'enter' || i >= humans);        // after the entry, the water does the prompting
+    el.classList.toggle('gone', st !== 'enter' || !own(i));        // after the entry, the water does the prompting
     el.classList.toggle('warn', q.tone === 'warn'); el.classList.toggle('good', q.tone === 'good');
     set('h2', q.title);
     const due = q.deadline == null ? '' : clockText(Math.max(0, Math.ceil(q.deadline - 1e-6)));
@@ -3708,13 +4172,13 @@ function demoKeys(t) {      // two boats sailing behind the menu
   world.boats.forEach((b, i) => { const h = helms[i]; if (h.mode === 'best' && ((t / 14 + i * .5) | 0) !== h.beat) { if (h.beat !== undefined) h.side = -h.side; h.beat = (t / 14 + i * .5) | 0; } });
   if (world.boats[0].y > 150) begin(2, true);
 }
-function go() { waiting = false; $('#ready').hidden = true; measure(); }
+function go() { if (practice.over) return; waiting = false; $('#ready').hidden = true; measure(); }
 function advance(seconds) {
   acc = waiting ? 0 : Math.min(acc + seconds * opt.pace, .4);
   while (acc >= world.dt) {
-    if (bot && playing && !waiting) bot.step(world, race, calls.ump);
+    if (bot && playing && !waiting && !practice.botHolds) bot.step(world, race, calls.ump);
     stepWorld(world, helms.map((h, i) => h.update(world.boats[i], world.wind))); acc -= world.dt;
-    if (playing) { stepRace(race, world); calls.step(); coach.step(); raceEvents(); } else demoKeys(world.t);
+    if (playing) { stepRace(race, world); calls.step(); coach.step(); practice.step(); raceEvents(); } else demoKeys(world.t);
     for (const b of world.boats) for (const e of b.events.splice(0)) if (playing && !(b.id === scene.crew && document.body.classList.contains('touch')) && !(helms[b.id].mode === 'wind' && (e === 'tack' || e === 'irons'))) scene.pop(b, POP[e]);
     scene.record(world);
   }
@@ -3724,20 +4188,20 @@ function advance(seconds) {
 function frame(now) {
   const dt = Math.min(.1, (now - last) / 1000 || 0); last = now;
   if (coach.reviewing) coach.frame(dt);
-  else if (!window.MR.stopped) { advance(dt); if (playing) { hud(); if (now > guideAt) { guideAt = now + 100; guide(); measure(); calls.show(); coach.show(now); } } scene.frame(world, dt, race, guides); }
+  else if (!window.MR.stopped) { advance(dt * mind.pace(dt)); if (playing) { hud(); if (now > guideAt) { guideAt = now + 100; guide(); measure(); practice.fit(); calls.show(); coach.show(now); } } scene.frame(world, dt, race, guides); }
   requestAnimationFrame(frame);
 }
 
 function protest(i) { if (calls.protest(i)) scene.pop(world.boats[i], 'Protest!'); }
 // One player pressing a control, by key or by thumb.
 function press(i, k) {
-  if (k === 'hail' || k === 'protest') { if (i >= humans || waiting) return; if (k === 'hail') calls.hail(i); else protest(i); return; }
-  helms[Math.min(i, humans - 1)].key(k, true);      // with one player the arrow keys work too
+  if (k === 'hail' || k === 'protest') { if (i >= humans || waiting) return; if (k === 'hail') calls.hail(mine(i)); else protest(mine(i)); return; }
+  helms[mine(i)].key(k, true);      // with one player the arrow keys work too
 }
-const again = () => begin(players, false, !!bot, 'restarted');
+const again = () => practice.on ? practice.start() : begin(players, false, !!bot, 'restarted');
 function pause() {      // stops the clock and the boats
   if (coach.reviewing) return;
-  helms.forEach((h, i) => { if (i < humans) h.releaseAll(); }); letGo();
+  helms.forEach((h, i) => { if (own(i)) h.releaseAll(); }); letGo();
   if (playing && !waiting && !race.boats.every(s => s.step === 'done')) { waiting = true; $('#ready b').textContent = 'Paused'; $('#go').textContent = 'Carry on'; $('#ready').classList.add('paused'); $('#ready').hidden = false; measure(); }
 }
 addEventListener('keydown', e => {
@@ -3757,8 +4221,8 @@ addEventListener('keydown', e => {
   }
 });
 addEventListener('keyup', e => {
-  if (e.key === 'Meta') helms.forEach((h, i) => { if (i < humans) h.releaseAll(); });      // a Mac never reports keys let go while Command is down
-  for (let i = 0; i < 2; i++) { const k = KEYS[i][e.code]; if (k && playing && k !== 'hail' && k !== 'protest') helms[Math.min(i, humans - 1)].key(k, false); }
+  if (e.key === 'Meta') helms.forEach((h, i) => { if (own(i)) h.releaseAll(); });      // a Mac never reports keys let go while Command is down
+  for (let i = 0; i < 2; i++) { const k = KEYS[i][e.code]; if (k && playing && k !== 'hail' && k !== 'protest') helms[mine(i)].key(k, false); }
 });
 addEventListener('blur', pause);      // looking away stops the clock
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
@@ -3771,19 +4235,20 @@ document.addEventListener('click', e => {
   if (b.dataset.wind) { opt.wind = +b.dataset.wind; syncBar(); }
   if (b.dataset.umpire) { opt.umpire = b.dataset.umpire; syncBar(); }
   if (b.dataset.pace) { opt.pace = +b.dataset.pace; syncBar(); }
+  if (b.dataset.side) { opt.side = b.dataset.side; syncBar(); }
   if (['again', 'again2', 'again3'].includes(b.id)) again();
   if (b.id === 'pause') pause();
   if (b.id === 'look' || b.id === 'look2') coach.open();
   if (b.id === 'go') go();
   if (b.id === 'home' || b.id === 'home2') menu();
 });
-window.MR = { get coach() { return coach; }, go, pause, get bot() { return bot; }, calls, get world() { return world; }, get helms() { return helms; }, get race() { return race; }, get guides() { return guides; }, guide, scene, opt, advance, hud, begin };
+window.MR = { get mind() { return mind; }, get coach() { return coach; }, go, pause, get bot() { return bot; }, calls, get world() { return world; }, get helms() { return helms; }, get race() { return race; }, get guides() { return guides; }, guide, scene, opt, advance, hud, begin };
 document.querySelectorAll('[data-pad]').forEach(e => { e.innerHTML = keyPad(+e.dataset.pad); });
 
 // ===== coach.js =====
 // The coach bar along the top, the race review, and the notes that go back to whoever works on the bot.
 // The judging is in review.js; this file only shows it and keeps it.
-const BOT_VERSION = 'round 12';
+const BOT_VERSION = 'round 14';
 // a little robot in square blocks; the face shows what it thinks of the move
 const FACE = { idle: '<path d="M8 6h2v3H8zM14 6h2v3h-2z"/>', good: '<path d="M7 8V7h1V6h2v1h1v1H10V7H8v1zM13 8V7h1V6h2v1h1v1h-1V7h-2v1z"/>', bad: '<path d="M8 6h2v3H8zM14 6h2v3h-2zM6 5h2v1H6zM8 4h2v1H8zM16 5h2v1h-2zM14 4h2v1h-2z"/>', tip: '<path d="M8 5h2v4H8zM14 5h2v4h-2z"/>', urgent: '<path d="M7 5h3v4H7zM14 5h3v4h-3z"/>' };
 const critter = mood => `<svg viewBox="0 0 24 18" shape-rendering="crispEdges" aria-hidden="true"><g class="bob"><path fill="#e07a50" d="M4 2h16v5h3v3h-3v3H4v-3H1V7h3zM5 13h2v4H5zM9 13h2v4H9zM13 13h2v4h-2zM17 13h2v4h-2z"/><g fill="#0a2530">${FACE[mood]}</g></g></svg>`;
@@ -3791,13 +4256,14 @@ const critter = mood => `<svg viewBox="0 0 24 18" shape-rendering="crispEdges" a
 const coach = {
   tape: null, guru: null, line: [], now: null, reviewing: false, found: null, kept: '', last: '', done: new Set(),
   names() {
-    if (humans === 1) return [{ s: 'You', o: 'you', p: 'your', you: true }, { s: 'The bot', o: 'the bot', p: 'its', bot: true }];
+    if (bot) { const N = [{ s: 'You', o: 'you', p: 'your', you: true }, { s: 'The bot', o: 'the bot', p: 'its', bot: true }]; return bot.i ? N : N.reverse(); }
+    if (players === 1) return [{ s: 'You', o: 'you', p: 'your', you: true }];
     return TEAM.map(t => ({ s: t.name, o: t.name, p: `${t.name}'s` }));
   },
   begin(demo) {
-    this.tape = demo ? null : new Tape(world, race, { wind: opt.wind, bot: bot ? players - 1 : -1, umpire: opt.umpire === 'match' }); this.guru = demo ? null : new Coach(this.tape, this.names());
+    this.tape = demo ? null : new Tape(world, race, { wind: opt.wind, bot: bot ? bot.i : -1, umpire: opt.umpire === 'match' }); this.guru = demo ? null : new Coach(this.tape, this.names());
     this.line = []; this.now = null; this.found = null; this.done = new Set(); this.beat = 0; this.id = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`; this.kept = '';
-    $('#coach').hidden = demo; $('#gap').textContent = ''; document.querySelectorAll('.critter').forEach(e => { e.innerHTML = critter('idle'); }); this.mood = '';
+    $('#coach').hidden = demo; $('#gap').textContent = ''; delete $('#coach').dataset.adv; document.querySelectorAll('.critter').forEach(e => { e.innerHTML = critter('idle'); }); this.mood = '';
     this.put('idle', this.hello = this.greet());
   },
   // the opening line; it says a try was sent only once none of it is waiting on this device any more
@@ -3820,51 +4286,68 @@ const coach = {
     this.line.sort((a, b) => RANK[b.mood] - RANK[a.mood] || a.at - b.at);
     const next = this.line[0];
     if (next && (up >= need || next.mood === 'urgent' && this.now.mood !== 'urgent')) { this.line.shift(); this.now = { ...next, up: now }; this.put(next.mood, next.text); }
-    else if (this.now && up > Math.max(need, 4500)) { this.now = null; this.put('idle', race.clock > 0 ? 'Watching the pre-start.' : 'Watching both boats.'.replace('both boats', players > 1 ? 'both boats' : 'your boat')); }
-    const v = this.guru.lead, N = this.names(), t = v == null ? '' : Math.abs(v) < .15 ? 'Level' : `${v > 0 ? N[0].s === 'You' ? 'You lead' : 'Blue leads' : N[1].bot ? 'Bot leads' : 'Yellow leads'} ${Math.abs(v).toFixed(1)} s`;
-    if ($('#gap').textContent !== t) $('#gap').textContent = t;
+    else if (this.now && up > Math.max(need, 4500)) this.now = null;
+    if (!this.now && $('#says').textContent !== this.hello) this.put('idle', race.clock > 0 ? players > 1 ? 'Watching the tactics before the start.' : 'Watching the pre-start.' : players > 1 ? 'Watching the tactics of both boats.' : 'Watching your boat.');
+    const p = this.guru.adv, t = this.share(p); if ($('#gap').textContent !== t) $('#gap').textContent = t;
+    const C = $('#coach'); if (p == null || players < 2) delete C.dataset.adv; else { C.dataset.adv = 1; C.style.setProperty('--adv', (100 * p).toFixed(1)); }
   },
 
+  // who stands better tactically, as words: p = Blue's chance
+  share(p) { if (p == null || players < 2) return ''; const N = this.names(), i = p >= .5 ? 0 : 1, v = Math.round(100 * (i ? 1 - p : p)); return v < 53 ? 'Even' : `${N[i].you ? 'You' : N[i].bot ? 'Bot' : TEAM[i].name} ${v}%`; },
   // ---- the review ----
   look() { if (!this.found || this.found.n !== this.tape.n) this.found = { n: this.tape.n, r: review(this.tape, this.names()) }; return this.found.r; },
   open() {
-    if (!this.tape || this.tape.n < 20 || this.reviewing) return;
-    letGo(); helms.forEach((h, i) => { if (i < humans) h.releaseAll(); }); this.was = waiting; waiting = true;
+    if (!this.tape || this.tape.n < 20 || this.reviewing || this.opening) return;
+    letGo(); helms.forEach((h, i) => { if (own(i)) h.releaseAll(); }); this.was = waiting; waiting = true;
+    if (players > 1 && (!this.found || this.found.n !== this.tape.n)) { this.opening = true; this.put('idle', 'Working out the tactics of this race.'); return setTimeout(() => { this.opening = false; if (this.tape) this.fill(); }, 60); }      // judging every decision takes a moment on a phone
+    this.fill();
+  },
+  fill() {
     const r = this.look(), N = this.names(), W = r.winner, over = race.boats.some(s => s.finishedAt != null || s.out), s = x => `${x.toFixed(1)} s`;
     $('#verdict').textContent = players < 2 ? 'Your race' : r.out ? `${N[r.winner].s} won, ${N[1 - r.winner].o} ${N[1 - r.winner].you ? 'were' : 'was'} disqualified` : W != null ? `${N[W].s} won by ${s(r.margin)}` : r.lead.length ? `${N[r.ahead].s} led by ${s(r.margin)}` : over ? 'Race over' : 'The pre-start so far';
-    const d = r.decided, who = d && (N[d.boat].you ? 'your' : N[d.boat].bot ? "the bot's" : N[d.boat].p);
-    $('#settled').textContent = d ? `What decided it: ${who} ${d.name.replace(/^(a|the) /, '')}, ${s(d.loser)} lost.` : r.lead.length ? 'No single mistake decided it.' : r.boats[1] && race.clock <= 180 ? `Control before the start: ${N[0].o} ${s(r.boats[0].control || 0)}, ${N[1].o} ${s(r.boats[1].control || 0)}.` : '';
+    const d = r.turned, low = x => x[0].toLowerCase() + x.slice(1);
+    $('#settled').textContent = d ? `What decided it: ${/^(You|The bot)\b/.test(d.title) ? low(d.title) : d.title}, ${this.time(d.clock)}.` : r.lead.length ? 'No single decision settled it.' : r.boats[1] && race.clock <= 180 ? `Control before the start: ${N[0].o} ${s(r.boats[0].control || 0)}, ${N[1].o} ${s(r.boats[1].control || 0)}.` : '';
     this.whose = r.story.length ? 'race' : 0; this.reviewing = true; document.body.classList.add('reviewing'); $('#review').hidden = false; $('#review .critter').innerHTML = critter('good');
-    this.graph(r); this.list(); this.keep('reviewed'); this.tell(); measure(); $('#review').scrollTop = 0;
+    this.barAt = null; this.graph(r); this.list(); this.keep('reviewed'); this.tell(); measure(); $('#review').scrollTop = 0;
   },
+  // The race told in sections, each boat's tactical decisions, and boat handling last
   list() {
-    const r = this.look(), N = this.names(), tale = this.whose === 'race', F = this.picked = tale ? r.story : r.boats[this.whose].found.slice(0, 8);
-    $('#whose').hidden = players < 2; $('#whose').innerHTML = (r.story.length ? `<button data-whose="race" aria-pressed="${tale}">The race</button>` : '') + r.boats.map((q, i) => `<button data-whose="${i}" aria-pressed="${i === this.whose}">${N[i].you ? 'You' : N[i].bot ? 'The bot' : N[i].s}: ${Math.min(8, q.found.length)}</button>`).join('');
+    const r = this.look(), N = this.names(), tale = this.whose === 'race', skill = this.whose === 'skill', who = tale || skill ? -1 : this.whose, tact = i => r.boats[i].found.filter(q => q.tactic).slice(0, 9);
+    const hand = skill ? r.boats.flatMap(B => B.found.filter(q => !q.tactic && (players < 2 || !N[B.i].bot))).sort((p, q) => q.weight - p.weight).slice(0, 8) : null, F = this.picked = tale ? r.story : skill ? hand : players > 1 ? tact(who) : r.boats[who].found.slice(0, 8);
+    $('#whose').hidden = players < 2; $('#whose').innerHTML = (r.story.length ? `<button data-whose="race" aria-pressed="${tale}">The race</button>` : '') + r.boats.map((q, i) => `<button data-whose="${i}" aria-pressed="${i === who}">${N[i].you ? 'You' : N[i].bot ? 'Bot' : N[i].s} ${tact(i).length}</button>`).join('') + `<button data-whose="skill" aria-pressed="${skill}">Handling</button>`;
     const box = $('#finds'); box.textContent = '';
-    if (!F.length) { const p = document.createElement('p'); p.textContent = 'No mistake found here that cost anything worth fixing.'; box.append(p); this.play(0, Math.min(this.tape.n - 1, 100)); return; }
+    if (!F.length) { const p = document.createElement('p'); p.textContent = skill ? 'No boat handling mistake that cost anything worth fixing.' : 'No tactical decision here that changed much.'; box.append(p); this.play(0, Math.min(this.tape.n - 1, 100)); return; }
     if (tale) { F.forEach((q, i) => {
       const b = document.createElement('button'); b.className = 'find tale'; b.dataset.find = i;
       for (const [tag, cls, text] of [['b', '', q.name], ['time', '', this.time(q.clock)], ...q.lines.map(x => ['span', x.startsWith('The moment') ? 'more key' : 'more', x])]) { const e = document.createElement(tag); e.className = cls; e.textContent = text; b.append(e); } box.append(b);
     }); this.pick(0); return; }
+    const MARK = { best: 'Best move', slip: 'Slip', mistake: 'Mistake', blunder: 'Blunder', turn: 'Turning point' };
     F.forEach((q, i) => {
       const b = document.createElement('button'), add = (tag, cls, text) => { const e = document.createElement(tag); e.className = cls; e.textContent = text; b.append(e); };
-      b.className = 'find'; b.dataset.find = i; add('b', '', q.title); add('span', 'cost', q.cost != null ? `\u2212${q.cost.toFixed(1)} s` : ''); add('time', '', this.time(q.clock)); add('span', 'more', q.text); add('span', 'more fix', `${N[this.whose].bot ? 'Fix for the bot: ' : 'Next time: '}${q.tip}`); box.append(b);
+      b.className = 'find'; b.dataset.find = i; add('b', '', q.title); if (q.mark) { add('span', `mark ${q.mark}`, MARK[q.mark]); } else add('span', 'cost', q.cost != null ? `\u2212${q.cost.toFixed(1)} s` : ''); add('time', '', this.time(q.clock)); add('span', 'more', q.text); if (q.tip) add('span', 'more fix', `${N[q.boat].bot ? 'Fix for the bot: ' : 'Next time: '}${q.tip}`); box.append(b);
     });
     this.pick(0);
   },
   time(c) { const s = c > 0 ? Math.ceil(c) : Math.floor(-c); return `${clockText(s)} ${c > 0 ? 'before the start' : 'into the race'}`; },
   pick(i) { const q = this.picked[i]; document.querySelectorAll('.find').forEach((e, k) => { e.classList.toggle('on', k === i); e.setAttribute('aria-expanded', k === i); }); q.name ? this.play(q.from, q.until, q) : this.play(q.f, q.to, q); },
-  // who was ahead, second by second; a tap plays the race from there
+  // who stood better tactically, from the entry to the finish; dots are the decisions. A tap plays the race from there
   graph(r) {
-    const el = $('#leads'); el.hidden = r.lead.length < 8; if (el.hidden) return;
-    const N = this.names(), top = Math.max(2, ...r.lead.map(q => Math.abs(q.v))), a = r.lead[0].f, z = r.lead.at(-1).f, X = f => (f - a) / (z - a) * 400, Y = v => 42 - v / top * 30; this.span = [a, z];
-    el.innerHTML = `<svg viewBox="0 0 400 84" preserveAspectRatio="none" role="img" aria-label="Who was ahead during the race"><path class="zero" d="M0 42H400"/><path class="run" d="M${r.lead.map(q => `${X(q.f).toFixed(1)} ${Y(q.v).toFixed(1)}`).join('L')}"/><path class="now" d="M0 0V84"/></svg><div class="ends"><span>${N[0].you ? 'Up: you ahead' : 'Up: Blue ahead'}. Down: ${N[1].bot ? 'bot ahead' : 'Yellow ahead'}. Most: ${top.toFixed(1)} s. Tap to watch.</span></div>`;
+    const el = $('#leads'), A = r.adv; el.hidden = A.length < 8; $('#adv').hidden = el.hidden; if (el.hidden) return;
+    const N = this.names(), a = A[0].f, z = A.at(-1).f, X = f => (f - a) / (z - a) * 400, Y = p => 78 - p * 72, gun = r.gun > a && r.gun < z ? X(r.gun) : -9; this.span = [a, z];
+    const dots = r.boats.flatMap(B => B.found.filter(q => q.mark && q.mark !== 'turn')).map(q => `<circle class="${q.mark}" cx="${X(clamp(q.f + 20, a, z)).toFixed(1)}" cy="${Y(r.share(0, q.f + 20)).toFixed(1)}" r="3.4"/>`).join('');
+    const line = A.map(q => `${X(q.f).toFixed(1)} ${Y(q.p).toFixed(1)}`).join('L');
+    el.innerHTML = `<svg viewBox="0 0 400 84" preserveAspectRatio="none" role="img" aria-label="Who stood better tactically during the race"><path class="fill" d="M0 ${Y(.5)}L${line}L400 ${Y(.5)}Z"/><path class="zero" d="M0 ${Y(.5)}H400"/><path class="gun" d="M${gun.toFixed(1)} 0V84"/><path class="run" d="M${line}"/>${dots}<path class="now" d="M0 0V84"/></svg><div class="ends"><span>Up: ${N[0].you ? 'you stand' : N[0].bot ? 'the bot stands' : 'Blue stands'} better. Down: ${N[1].you ? 'you' : N[1].bot ? 'the bot' : 'Yellow'}. ${gun > 0 ? 'The line marks the start. ' : ''}Tap to watch.</span></div>`;
+  },
+  // the bar: each boat's chance at the moment on screen
+  bar(f) {
+    const r = this.found && this.found.r; if (!r || !r.adv.length) return; const p = r.share(0, f), N = this.names(), v = Math.round(100 * p); if (this.barAt === v) return; this.barAt = v;
+    const el = $('#adv'); el.style.setProperty('--adv', v); el.children[1].textContent = `${N[0].you ? 'You' : N[0].bot ? 'Bot' : 'Blue'} ${v}%`; el.children[2].textContent = `${100 - v}% ${N[1].you ? 'You' : N[1].bot ? 'Bot' : 'Yellow'}`;
   },
   // ---- the replay: the recorded race sailed again on the same water ----
   play(f, to, q) {
     this.f = f; this.from = f; this.to = to; this.hold = 0; this.q = q; const b = world.boats;
     this.w = { ...world, boats: b.map(x => ({ ...x, events: [] })), t: 0 }; this.r = { ...race, events: [], boats: race.boats.map(x => ({ ...x })) }; this.pose(); scene.reset(this.w);
-    if (q?.name) this.put('idle', `${q.name}, from ${this.time(this.tape.clock[Math.round(f)])}`); else if (q) this.put(this.names()[q.boat].bot ? 'tip' : 'bad', `${q.title}, ${this.time(q.clock)}`); else this.put('idle', 'Replay');
+    if (q?.name) this.put('idle', `${q.name}, from ${this.time(this.tape.clock[Math.round(f)])}`); else if (q) this.put(q.mark === 'best' ? 'good' : this.names()[q.boat].bot ? 'tip' : 'bad', `${q.title}, ${this.time(q.clock)}`); else this.put('idle', 'Replay');
   },
   pose() {
     const T = this.tape, i = Math.floor(this.f), k = this.f - i;
@@ -3873,16 +4356,16 @@ const coach = {
   },
   frame(dt) {
     if (this.f < this.to) { this.f = Math.min(this.to, this.f + dt * opt.pace / TAPE_DT); this.pose(); scene.record(this.w); } else if ((this.hold += dt) > 1.4) this.play(this.from, this.to, this.q);
-    const n = $('#leads .now'); if (n && this.span) { const x = clamp((this.f - this.span[0]) / (this.span[1] - this.span[0]), 0, 1) * 400; n.setAttribute('d', `M${x.toFixed(1)} 0V84`); }
+    this.bar(this.f); const n = $('#leads .now'); if (n && this.span) { const x = clamp((this.f - this.span[0]) / (this.span[1] - this.span[0]), 0, 1) * 400; n.setAttribute('d', `M${x.toFixed(1)} 0V84`); }
     scene.frame(this.w, dt, this.r, []);
   },
   measure() {
     const p = $('#review').getBoundingClientRect(), t = $('#coach').getBoundingClientRect().bottom + 6, low = p.top > innerHeight * .25;
     scene.pad = low ? { l: 6, r: 6, t, b: innerHeight - p.top + 6 } : { l: p.right + 10, r: 8, t, b: 8 };
   },
-  close() { this.hide(); scene.reset(world); waiting = this.was; measure(); this.now = null; this.put('idle', 'Tap Race review to look again.'); if (!waiting) pause(); },
+  close() { this.hide(); scene.reset(world); waiting = this.was; measure(); this.now = { mood: 'idle', text: '', up: performance.now() }; this.put('idle', 'Tap Race review to look again.'); if (!waiting) pause(); },
   hide() { this.reviewing = false; document.body.classList.remove('reviewing'); $('#review').hidden = true; },
-  leave(why) { if (this.reviewing) this.hide(); this.keep(why); this.tape = null; },
+  leave(why) { this.opening = false; if (this.reviewing) this.hide(); this.keep(why); this.tape = null; },
 
   // ---- every race against the bot, sent section by section while it is sailed ----
   // The section being sailed is sent again every few seconds, so a race that is restarted, left or closed halfway has already arrived up to there.
@@ -3893,7 +4376,7 @@ const coach = {
     if (left) this.last = `${all.at(-1).name.toLowerCase()}, ${this.time(T.clock[T.n - 1])}`;
     all.forEach((q, k) => {
       const done = k < all.length - 1; if (done && this.done.has(k)) return; if (done) this.done.add(k);
-      this.queue({ id: `${this.id}-${k}`, race: this.id, part: k, name: q.name, state: done ? 'complete' : why, version: BOT_VERSION, at: new Date().toISOString(), wind: opt.wind, pace: opt.pace, umpire: opt.umpire, touch: document.body.classList.contains('touch'), over: !!race.over, winner: race.winner == null ? null : race.winner ? 'bot' : 'player', ...T.pack(q.a, q.b) });
+      this.queue({ id: `${this.id}-${k}`, race: this.id, part: k, name: q.name, state: done ? 'complete' : why, version: BOT_VERSION, at: new Date().toISOString(), wind: opt.wind, pace: opt.pace, umpire: opt.umpire, touch: document.body.classList.contains('touch'), over: !!race.over, winner: race.winner == null ? null : race.winner === bot.i ? 'bot' : 'player', botBoat: bot.i, ...T.pack(q.a, q.b) });
     });
   },
   // what has not been sent yet stays on this device, one entry per section
@@ -3921,13 +4404,201 @@ const coach = {
 $('#review').addEventListener('click', e => {
   const w = e.target.closest('[data-whose]'), f = e.target.closest('[data-find]');
   if (e.target.closest('#shut')) coach.close();
-  if (w) { coach.whose = w.dataset.whose === "race" ? "race" : +w.dataset.whose; coach.list(); }
+  if (w) { coach.whose = /^\d$/.test(w.dataset.whose) ? +w.dataset.whose : w.dataset.whose; coach.list(); }
   if (f) coach.pick(+f.dataset.find);
 });
 $('#leads').addEventListener('click', e => { const s = $('#leads svg').getBoundingClientRect(), [a, z] = coach.span, f = Math.round(a + clamp((e.clientX - s.left) / s.width, 0, 1) * (z - a)); document.querySelectorAll('.find.on').forEach(q => q.classList.remove('on')); coach.play(f, coach.tape.n - 1); });
 addEventListener('pagehide', () => coach.keep('closed'));
 document.addEventListener('visibilitychange', () => { if (document.hidden) coach.keep('looked away'); });
 setTimeout(() => coach.send(), 1500);      // whatever an earlier visit could not send
+
+// ===== practice.js =====
+// Quick Drills on the page: the list in the menu, the countdown, and the box with the stars.
+// What each drill is and how it is scored is in drills.js. A drill is never sent to Claude as a race.
+const starRow = n => `<span class="stars" role="img" aria-label="${n} of 3 stars">${[1, 2, 3].map(k => `<svg viewBox="0 0 24 24" class="${k <= n ? 'won' : ''}" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.9 1.4 7.1L12 17.8l-6.2 3.6 1.4-7.1L2 9.4l7-.8Z"/></svg>`).join('')}</span>`;
+const practice = {
+  on: null, drill: null, seed: 1,
+  best: (() => { try { return JSON.parse(localStorage.getItem('mr-drills') || '{}'); } catch { return {}; } })(),
+  get over() { return !!(this.drill && this.drill.result); },
+  get botHolds() { return !!this.drill && this.drill.botHolds; },
+  start(id = this.on.id, seed = this.seed) {
+    const def = Drills.LIST.find(q => q.id === id); this.seed = seed; const d = new Drills.Drill(def, seed);
+    begin(def.boats, false, def.boats > 1, 'left', (w, r) => d.setup(w, r));
+    this.on = def; this.drill = d; document.body.classList.add('drill'); coach.tape = null;
+    if (bot) bot.play = { dial: 'Dial-up', cross: 'Holding course' }[id] || 'Chasing';      // until it has made its first choice
+    scene.close = true; scene.cam = null;
+    helms[0].kite = world.boats[0].kiteWanted; $('#ready b').textContent = def.name; $('#go').textContent = 'Go'; $('#drill').hidden = true;
+    document.body.classList.remove('scored'); coach.put('tip', def.goal); measure(); this.fit();
+  },
+  // every start of anything else ends the drill
+  leave(setup) { if (setup) return; this.on = this.drill = null; scene.close = false; document.body.classList.remove('drill', 'picking', 'scored'); $('#drill').hidden = true; },
+  step() {
+    const d = this.drill; if (!d || d.result || !d.step(calls.ump)) return;
+    const { stars, score, text } = d.result, def = this.on, old = this.best[def.id] || { stars: 0, score: null };
+    const better = score != null && stars && (old.score == null || (score - old.score) * def.better > 0), first = old.score == null && !old.stars;
+    this.best[def.id] = { stars: Math.max(old.stars, stars), score: better ? score : old.score }; try { localStorage.setItem('mr-drills', JSON.stringify(this.best)); } catch { }
+    helms[0].releaseAll(); letGo(); waiting = true; acc = 0;
+    const next = Drills.LIST[(Drills.LIST.indexOf(def) + 1) % Drills.LIST.length], best = this.best[def.id].score;
+    $('#drill').innerHTML = `${starRow(stars)}<h2>${score == null ? stars ? 'Well done' : 'Try again' : def.unit(score).replace(/^./, c => c.toUpperCase())}</h2><p>${text}</p>${best == null ? '' : `<p class="best">${better && !first ? 'New best' : `Best: ${def.unit(best)}`}</p>`}
+      <button data-drill="again">Again<span class="keysonly"> (R)</span></button><div><button data-drill="other">New position<span class="keysonly"> (N)</span></button><button data-drill="${next.id}">Next: ${next.name}</button></div><button data-drill="list">All drills</button>`;
+    $('#drill').hidden = false; document.body.classList.add('scored'); coach.put(stars > 1 ? 'good' : stars ? 'tip' : 'bad', def.goal); measure(); this.fit();
+  },
+  // the clock counts the drill down, and the box keeps clear of the boats
+  fit() {
+    const d = this.drill; if (!d) return;
+    if (d.def.id !== 'gun') { const t = clockText(Math.ceil(d.left)); if ($('#time').textContent !== t) $('#time').textContent = t; $('#cap').textContent = 'left'; }
+    const B = $('#drill'); if (B.hidden) return;
+    const p = scene.pad, touch = document.body.classList.contains('touch'), flat = touch && innerWidth > innerHeight;
+    if (flat) { p.l = p.r = 8; p.t = $('#coach').getBoundingClientRect().bottom + 8; } if (touch) p.b = 8;      // the thumb controls are put away
+    if (flat || innerWidth - p.l - p.r > 760) { B.style.left = p.l + B.offsetWidth / 2 + 6 + 'px'; B.style.top = p.t + 'px'; p.l += B.offsetWidth + 14; }
+    else { B.style.left = (p.l + innerWidth - p.r) / 2 + 'px'; B.style.top = p.t + 'px'; p.t = B.getBoundingClientRect().bottom + 8; }
+  },
+  list() {
+    if (playing) menu(); document.body.classList.add('picking');
+    $('#picker').innerHTML = `<h1>Quick drills</h1><p>One play at a time, about half a minute each.</p>${Drills.LIST.map(q => { const b = this.best[q.id]; return `<button class="pick" data-drill="${q.id}"><b>${q.name}</b>${starRow(b ? b.stars : 0)}<span>${q.goal}</span>${b && b.score != null ? `<i>Best: ${q.unit(b.score)}</i>` : ''}</button>`; }).join('')}<button class="second" data-drill="back">Back</button>`;
+    $('#menu').scrollTop = 0;
+  },
+  go(what) {
+    if (what === 'list') this.list(); else if (what === 'back') document.body.classList.remove('picking');
+    else if (what === 'again') this.start(); else if (what === 'other') this.start(this.on.id, this.seed + 1);
+    else this.start(what, 1);
+  },
+};
+$('[data-play="1"]').insertAdjacentHTML('beforebegin', '<button class="main drills" data-drill="list">Quick drills</button>');
+$('.panel').insertAdjacentHTML('beforeend', '<div id="picker"></div>');
+document.body.insertAdjacentHTML('beforeend', '<section id="drill" role="status" hidden></section>');
+document.addEventListener('click', e => { const b = e.target.closest('[data-drill]'); if (b) practice.go(b.dataset.drill); });
+addEventListener('keydown', e => {
+  if (!practice.on || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+  if (e.code === 'KeyN') practice.go('other'); else if (practice.over && (e.code === 'Space' || e.code === 'Enter') && !e.target.closest('button')) { e.preventDefault(); e.stopImmediatePropagation(); practice.go('again'); }
+  else if (e.code === 'Escape') { e.stopImmediatePropagation(); practice.list(); }
+}, true);
+window.MR.practice = practice;
+
+// ===== mind.js =====
+// Read the bot's mind: hold X, or the Mind button on a phone. Time slows and faint boats sail
+// the plays the bot is choosing between. Three reads a race.
+// It only looks: the bot's boats are copied, and the race is stepped exactly as always, just slower.
+const MIND = {
+  reads: 3,          // a race
+  hold: 4,           // longest read, seconds on the clock on the wall
+  slow: .12,         // speed of the race during one
+  ahead: 8,          // how far ahead the faint boats sail, sailing seconds
+  most: 3,           // boats shown at once, the likely one included
+  gap: 12,           // a play this much worse than the best is not one it is really weighing
+};
+// the bot's own names, in words that say what you will see
+const PLAY = { Course: 'Sail on', Position: 'Reposition', Control: 'Go for your tail', Slow: 'Slow down', 'Speed up': 'Build speed', 'Under her stern': 'Go under your stern', 'Luff her': 'Luff you', 'Make room': 'Make room to tack', 'Hold on': 'Wait, then turn', Lock: 'Hold you there', Entry: 'Enter', 'Below the line': 'Duck the line' };
+
+const mind = {
+  left: 0, on: false, speed: 1, plays: [], shown: 0, spent: 0, age: 0,
+  ready() { return !!bot && playing && !waiting && !coach.reviewing && !race.over && race.boats[bot.i].step !== 'done' && !!bot.plan && !!bot.op; },
+  begin() { if (bot) $('[data-mind]').style.setProperty('--mind', TEAM[bot.i].hull); this.left = bot ? MIND.reads : 0; this.on = false; this.speed = 1; this.plays = []; this.shown = 0; this.seen = null; this.label(); },
+  down() { if (this.on || !this.left || !this.ready()) return; this.read(); if (!this.plays.length) return; this.on = true; this.left--; this.spent = 0; this.label(); },
+  up() { if (this.on) { this.on = false; this.label(); } },
+  label() {
+    document.querySelectorAll('[data-k="mind"] span, [data-mind] span').forEach(e => { e.textContent = `Mind ${this.left}`; });
+    document.querySelectorAll('[data-mind]').forEach(e => { e.classList.toggle('on', this.on); e.classList.toggle('used', !this.left && !this.on); });
+    document.querySelectorAll('.card [data-k="mind"]').forEach(e => e.classList.toggle('used', !this.left && !this.on));
+    if (helms) helms.forEach((h, i) => { h.mind = this.on && !(bot && i === bot.i); });
+  },
+  // what the bot is doing, for its card: during a read, the same words as on the water
+  say() { return this.on && this.plays.length ? this.plays[0].name : PLAY[bot.play] || bot.play; },
+  // so far apart that showing both boats would make the faint ones too small to read
+  far() { const [a, b] = world.boats; return this.on && Math.hypot(a.x - b.x, a.y - b.y) > 9 * FEEL.length; },
+  // which part of the race the bot was in when it last listed its plays: an old list from another part is no use
+  part() { return bot.me && bot.me.started ? 'race' : bot.going ? 'start' : 'fight'; },
+  // once a frame, before the boats move: how fast time runs now
+  pace(dt) {
+    if (bot && bot.options !== this.seen) { this.seen = bot.options; this.seenAt = world.t; this.seenIn = this.part(); }
+    if (this.on) { this.spent += dt; if (this.spent > MIND.hold || !this.ready()) this.up(); else if (bot.plan.name !== this.plan.name) this.read(); }
+    const k = 1 - Math.exp(-dt * 12); this.speed += ((this.on ? MIND.slow : 1) - this.speed) * k; if (!this.on && this.speed > .98) this.speed = 1;
+    this.shown += ((this.on ? 1 : 0) - this.shown) * k; if (!this.on && this.shown < .02) { this.shown = 0; this.plays = []; }
+    this.age += dt;
+    return this.speed;
+  },
+  // Sail one play ahead from here, with the other boat holding her course.
+  sail(fn, keep) {
+    const a = Bot.clone(bot.me), z = Bot.clone(bot.op), h = wrap(z.b.hdg + z.b.r * .25), hold = { hdg: h, kite: z.b.kiteWanted, luff: z.b.sheet < .4 }, path = [];
+    if (!keep) a.m = {}; z.m = {}; const side = a.b.lastSide; let turn = null, when = 0;
+    const note = s => { const b = s.b; if (turn === null && b.lastSide !== side) { turn = Math.abs(b.twa) < Math.PI / 2 ? 'Tack' : 'Gybe'; when = path.length * .4; } path.push({ x: b.x, y: b.y, hdg: b.hdg, rudder: b.rudder, boom: b.boom, sheet: b.sheet, twa: b.twa, backing: b.backing, at: path.length * .4 }); return 0; };
+    note(a); turn = null; Bot.roll(a, z, fn, () => hold, MIND.ahead, bot.W, { free: true, each: note });
+    return { path, turn, now: when < 1.6 };
+  },
+  // How far apart two plays get, metres
+  apart(p, q) { let m = 0; for (let i = 0; i < Math.min(p.length, q.length); i++) m = Math.max(m, Math.hypot(p[i].x - q[i].x, p[i].y - q[i].y)); return m; },
+  name(raw, turn, now) {
+    if (raw === 'Duck' && (bot.op.gone || bot.me.tack === bot.op.tack)) raw = turn || 'Bear away';      // no boat to duck
+    if (this.part() === 'race' && turn && ['Course', 'Tack', 'Gybe', 'Hold on'].includes(raw)) return raw === turn || now ? turn : `${turn} soon`; return PLAY[raw] || raw;
+  },
+  read() {
+    const plan = this.plan = bot.plan, t0 = world.t - plan.t0, now = this.sail((s, t, z) => plan.fn(s, t + t0, z), true), out = [{ ...now, name: this.name(plan.name, now.turn, now.now) }];
+    const list = this.seenIn === this.part() && world.t - this.seenAt < 4 && bot.options || [], top = Math.max(...list.map(c => c.worth ?? -1e9)), late = this.part() === 'start' ? world.t - this.seenAt : 0;
+    for (const c of list.filter(c => !c.same && c.worth > top - MIND.gap).sort((a, b) => b.worth - a.worth)) {
+      if (out.length >= MIND.most) break;
+      const p = this.sail((s, t, z) => c.fn(s, t + late, z)), name = this.name(c.name, p.turn, p.now);
+      if (out.some(q => this.apart(p.path, q.path) < FEEL.length * (q.name === name ? 1.7 : 1))) continue;      // looks the same from the outside: one boat is enough
+      out.push({ ...p, name });
+    }
+    this.plays = out; this.age = 0;
+  },
+  at(path, t) {
+    const i = clamp(t / .4, 0, path.length - 1), k = Math.min(path.length - 2, Math.floor(i)), p = path[k], q = path[k + 1], f = i - k;
+    return { ...q, dx: lerp(p.x, q.x, f), dy: lerp(p.y, q.y, f), dh: p.hdg + wrap(q.hdg - p.hdg) * f, boom: lerp(p.boom, q.boom, f), id: bot.i };
+  },
+  // under the real boats: the water goes dark, and each play sails out from the bot and waits at its end
+  under(sc) {
+    if (!this.shown || !this.plays.length) return; const g = sc.g, a = this.shown, far = MIND.ahead * smooth(this.age / 1.1);
+    g.save(); g.fillStyle = `rgba(2,16,24,${.38 * a})`; g.fillRect(0, 0, sc.w, sc.h);
+    [...this.plays].reverse().forEach((p, r) => {
+      const likely = r === this.plays.length - 1, b = this.at(p.path, far);
+      g.globalAlpha = a * (likely ? .9 : .5); g.strokeStyle = TEAM[bot.i].hull; g.lineWidth = likely ? 2.5 : 1.5; g.lineCap = 'round'; g.setLineDash(likely ? [] : [2, 6]);
+      g.beginPath(); for (const q of p.path) { if (q.at > far) break; g.lineTo(sc.X(q.x), sc.Y(q.y)); } g.lineTo(sc.X(b.dx), sc.Y(b.dy)); g.stroke(); g.setLineDash([]);
+      g.globalAlpha = a * (likely ? .72 : .4); sc.boat(b, bot.i);
+    });
+    g.restore();
+  },
+  // over everything: what each play is called, and how much of this read is left
+  over(sc) {
+    if (!this.shown || !this.plays.length) return; const g = sc.g, a = this.shown, used = [], far = MIND.ahead * smooth(this.age / 1.1);
+    const boats = world.boats.map(b => [sc.X(b.dx), sc.Y(b.dy)]), p = sc.pad, x = sc.midX, y = p.t + 6, w = 170;
+    this.plays.forEach((q, i) => {
+      const b = this.at(q.path, far), text = i ? `Or: ${q.name}` : `Likely: ${q.name}`, half = 16 + text.length * 4.2, X = clamp(sc.X(b.dx), p.l + half, sc.w - p.r - half), gap = 4.6 * sc.z + 14;
+      const free = y => !used.some(u => Math.abs(u[0] - X) < u[2] + half && Math.abs(u[1] - y) < 28) && !boats.some(u => Math.abs(u[0] - X) < half + 2 * sc.z && Math.abs(u[1] - y) < 12 + 3 * sc.z) && y > p.t + 26 && y < sc.h - p.b - 12;
+      const Y = [gap, -gap, gap + 30, -gap - 30, gap + 60, -gap - 60, gap + 90].map(d => sc.Y(b.dy) + d).find(free) ?? sc.Y(b.dy) + gap; used.push([X, Y, half]);
+      sc.box(text, X, Y, { size: i ? 14 : 16, bold: true, alpha: a * (i ? .85 : 1), keep: true });
+    });
+    g.globalAlpha = a; g.fillStyle = 'rgba(242,247,244,.25)'; g.fillRect(x - w / 2, y, w, 4); g.fillStyle = TEAM[bot.i].hull; g.fillRect(x - w / 2, y, w * clamp(1 - this.spent / MIND.hold, 0, 1), 4); g.globalAlpha = 1;
+  },
+  // the camera moves in on the two boats and the faint ones
+  frame(R) {
+    if (!this.on) return R; const at = [...(this.far() ? [world.boats[bot.i]] : world.boats).map(b => [b.dx, b.dy]), ...this.plays.flatMap(p => p.path.map(q => [q.x, q.y]))], xs = at.map(q => q[0]), ys = at.map(q => q[1]);
+    return { x0: Math.min(...xs) - 9, x1: Math.max(...xs) + 9, y0: Math.min(...ys) - 9, y1: Math.max(...ys) + 9 };
+  },
+};
+{
+  const camera = scene.camera.bind(scene);
+  scene.camera = (...q) => {      // a small screen may go closer than usual during a read, as far as everything still fits
+    const p = scene.pad, R = mind.on && scene.want(world, race), was = scene.userZoom;
+    if (R) scene.userZoom *= clamp(Math.min((scene.w - p.l - p.r) / (R.x1 - R.x0), (scene.h - p.t - p.b) / (R.y1 - R.y0)) / clamp(Math.min(scene.w, scene.h * 1.5) / 96, 5, 14), 1, 1.8);
+    camera(...q); scene.userZoom = was;
+  };
+  const course = scene.course.bind(scene), want = scene.want.bind(scene), draw = scene.frame.bind(scene);
+  scene.course = (...q) => { course(...q); mind.under(scene); };
+  scene.want = (...q) => mind.frame(want(...q));
+  scene.frame = (w, dt, ...q) => { draw(w, dt, ...q); scene.time -= dt * (1 - mind.speed); if (scene.live) mind.over(scene); };      // the sea and the messages slow down with the boats
+  for (const k of ['labels', 'warnings']) { const f = scene[k].bind(scene); scene[k] = (...q) => { if (mind.shown < .3) f(...q); }; }      // other words wait until the read is over
+  const pointers = scene.pointers.bind(scene), racing = scene.racing.bind(scene);
+  scene.pointers = (...q) => { if (mind.shown < .3) pointers(...q); else scene.boatPointers(world); };      // only the way to a boat that is out of sight
+  scene.racing = (...q) => mind.far() ? [world.boats[bot.i]] : racing(...q);
+  const X = e => e.code === 'KeyX' && !e.metaKey && !e.ctrlKey && !e.altKey;
+  addEventListener('keydown', e => { if (!X(e) || !playing) return; e.stopImmediatePropagation(); if (e.repeat || !bot) return; document.body.classList.remove('touch'); mind.down(); }, true);
+  addEventListener('keyup', e => { if (e.code === 'KeyX' || e.key === 'Meta') mind.up(); }, true);
+  addEventListener('blur', () => mind.up());
+  let finger = null; const key = $('[data-mind]');
+  key.addEventListener('pointerdown', e => { e.preventDefault(); if (finger !== null) return; finger = e.pointerId; mind.down(); });
+  for (const type of ['pointerup', 'pointercancel']) addEventListener(type, e => { if (e.pointerId === finger) { finger = null; mind.up(); } });
+}
 
 // ===== touch.js =====
 // Thumbs instead of keys. The controls are the same ones the keyboard has, and always sail Blue.
@@ -3939,7 +4610,7 @@ function light() {
 }
 function drop(id) {
   const k = thumbs.get(id); if (!k) return; thumbs.delete(id);
-  if (HELD.includes(k) && ![...thumbs.values()].includes(k)) helms[0].key(k, false);
+  if (HELD.includes(k) && ![...thumbs.values()].includes(k)) helms[mine(0)].key(k, false);
   light();
 }
 function hold(id, k) { thumbs.set(id, k); press(0, k); light(); }
@@ -3957,7 +4628,7 @@ addEventListener('pointermove', e => {
   const was = thumbs.get(e.pointerId); if (!was || !HELD.includes(was)) return;
   const k = control(e); if (!k || k === was || !HELD.includes(k)) return;
   const id = e.pointerId; hold(id, k);                             // the new one first, so the boat never thinks both were let go
-  if (![...thumbs.values()].includes(was)) helms[0].key(was, false);
+  if (![...thumbs.values()].includes(was)) helms[mine(0)].key(was, false);
 });
 for (const type of ['pointerup', 'pointercancel']) addEventListener(type, e => { drop(e.pointerId); pinch.delete(e.pointerId); });
 
